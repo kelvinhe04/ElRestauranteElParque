@@ -514,11 +514,12 @@ img {
 }
 
 .menu-item {
+    --foto: 124px;
     position: relative;
     display: grid;
-    grid-template-columns: 92px 1fr;
+    grid-template-columns: var(--foto) 1fr;
     align-items: center;
-    gap: 14px;
+    gap: 18px;
     padding: 10px 0;
     transition: transform 0.2s;
 }
@@ -526,7 +527,7 @@ img {
 .menu-item::after {
     content: "";
     position: absolute;
-    left: 106px;
+    left: calc(var(--foto) + 18px);
     right: 0;
     bottom: 0;
     height: 1px;
@@ -537,9 +538,10 @@ img {
     display: none;
 }
 
+/* Todas las fotos son 4:3; con esa forma el plato se ve completo */
 .menu-item img {
-    width: 92px;
-    height: 92px;
+    width: var(--foto);
+    aspect-ratio: 4 / 3;
     border-radius: 20px;
     object-fit: cover;
 }
@@ -620,8 +622,6 @@ img {
 
     .menu-item img {
         width: 100%;
-        height: auto;
-        aspect-ratio: 4 / 3;
         border-radius: 23px;
     }
 
@@ -660,17 +660,13 @@ img {
 
 @media (min-width: 900px) {
     .hero {
-        grid-template-columns: 1.05fr 1fr;
+        grid-template-columns: 1fr 1.15fr;
         align-items: center;
         gap: 56px;
     }
 
     .hero-plato {
         order: 0;
-    }
-
-    .tapa img {
-        aspect-ratio: 1;
     }
 
     .menu-items {
@@ -680,19 +676,11 @@ img {
     .menu-items.dos-columnas {
         grid-template-columns: 1fr 1fr;
     }
+}
 
+@media (min-width: 1100px) {
     .menu-item {
-        grid-template-columns: 104px 1fr;
-        gap: 18px;
-    }
-
-    .menu-item img {
-        width: 104px;
-        height: 104px;
-    }
-
-    .menu-item::after {
-        left: 122px;
+        --foto: 148px;
     }
 }
 
@@ -894,21 +882,21 @@ footer {
     }
 
     .ficha-hoja {
-        max-width: 880px;
+        max-width: min(980px, calc(100% - 40px));
         padding: 12px;
         border-radius: 36px;
         display: grid;
-        grid-template-columns: 1.15fr 1fr;
-    }
-
-    .ficha-hoja > img {
-        height: 100%;
-        min-height: 400px;
-        aspect-ratio: auto;
+        grid-template-columns: 1.3fr 1fr;
+        align-items: center;
     }
 
     .ficha-detalle {
-        padding: 70px 22px 26px 26px;
+        padding: 14px 22px 14px 28px;
+    }
+
+    /* Deja libre la esquina del botón de cerrar */
+    .ficha-detalle h2 {
+        padding-right: 48px;
     }
 }
 
