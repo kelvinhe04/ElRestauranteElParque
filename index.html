@@ -3,34 +3,43 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Restaurante El Parque</title>
+        <title>Restaurante El Parque | Comida criolla y china</title>
 
         <!-- SEO básico -->
         <meta
             name="description"
-            content="Restaurante El Parque: comida criolla y china, aperitivos, platos principales, mariscos, sopas, postres, desayunos y bandejas. Abierto Lun-Dom 9:30 AM - 8:00 PM, Miércoles 9:30 AM - 4:00 PM."
+            content="Comida criolla y china: arroz frito, mariscos, sopas, desayunos y bandejas. Mira el menú con fotos y precios. Abierto Lun-Dom 9:30 AM - 8:00 PM, Mié hasta 4:00 PM."
         />
         <meta
             name="keywords"
             content="restaurante, comida criolla, comida china, aperitivos, platos principales, mariscos, sopas, postres, desayunos, bandejas, El Parque, menú variado"
         />
         <meta name="author" content="Kelvin He" />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
         <link
             rel="canonical"
             href="https://elrestauranteelparque.netlify.app/"
         />
 
         <!-- Favicon / iconos -->
-        <link
-            rel="icon"
-            type="image/png"
-            sizes="16x16"
-            href="img/icons/cutlery (1).png"
-        />
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" type="image/png" sizes="192x192" href="/img/icons/icono-192.png" />
+        <link rel="apple-touch-icon" href="/img/icons/icono-180.png" />
+
+        <!-- Nombre del sitio en Google (si falta, Google pone "Netlify") -->
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                "name": "Restaurante El Parque",
+                "alternateName": "El Parque",
+                "url": "https://elrestauranteelparque.netlify.app/"
+            }
+        </script>
 
         <!-- Open Graph -->
         <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Restaurante El Parque" />
         <meta
             property="og:url"
             content="https://elrestauranteelparque.netlify.app/"
@@ -40,9 +49,10 @@
             property="og:description"
             content="Especialistas en comida criolla y china. Mariscos frescos, sopas caseras, desayunos tradicionales, bandejas para compartir y deliciosos postres. Abierto Lun-Dom 9:30 AM - 8:00 PM, Miércoles 9:30 AM - 4:00 PM."
         />
-        <meta property="og:image" content="https://elrestauranteelparque.netlify.app/img/preview.png" />
+        <meta property="og:image" content="https://elrestauranteelparque.netlify.app/img/compartir.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Restaurante El Parque, comida criolla y china" />
 
         <!-- Twitter Card -->
         <meta name="twitter:card" content="summary_large_image" />
@@ -53,7 +63,7 @@
         />
         <meta
             name="twitter:image"
-            content="https://elrestauranteelparque.netlify.app/img/preview.png"
+            content="https://elrestauranteelparque.netlify.app/img/compartir.jpg"
         />
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />

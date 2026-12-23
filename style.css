@@ -24,6 +24,7 @@ body {
     --velo: linear-gradient(rgba(6, 10, 12, 0.5), rgba(6, 10, 12, 0.66));
     --cuerda: #d9d2bd;
     --murcielago: #a98bea;
+    --barra: linear-gradient(#e6bf55 0 76%, #fff3cf 76% 81%, #c9302f 81%);
     color-scheme: dark;
 }
 
@@ -104,6 +105,60 @@ img {
     stroke-linejoin: round;
 }
 
+/* ==========================================================================
+   Cursor y barra de scroll (solo con mouse; en el teléfono no se tocan)
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+    /* Palillos */
+    body {
+        cursor: url("img/cursor/palillos.png") 2 2, auto;
+        cursor: image-set(url("img/cursor/palillos.png") 1x, url("img/cursor/palillos-2x.png") 2x) 2 2, auto;
+    }
+
+    /* Sobre algo que se puede tocar, agarran un wantón */
+    a,
+    button {
+        cursor: url("img/cursor/palillos-wanton.png") 3 3, pointer;
+        cursor: image-set(url("img/cursor/palillos-wanton.png") 1x, url("img/cursor/palillos-wanton-2x.png") 2x) 3 3, pointer;
+    }
+
+    /* La barra es un palillo; en temporada cambia de colores (--barra) */
+    ::-webkit-scrollbar {
+        width: 16px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        min-height: 96px;
+        border: 4px solid transparent;
+        border-radius: 8px;
+        background: var(--barra) padding-box;
+    }
+
+    ::-webkit-scrollbar-thumb:hover,
+    ::-webkit-scrollbar-thumb:active {
+        border-width: 3px;
+    }
+
+    body::-webkit-scrollbar-track {
+        background: color-mix(in srgb, var(--fondo, #3c2517) 78%, #000);
+    }
+
+    .light-mode::-webkit-scrollbar-track {
+        background: color-mix(in srgb, var(--fondo, #3c2517) 88%, #000);
+    }
+
+    .ficha-hoja::-webkit-scrollbar-track {
+        margin-block: 28px;
+    }
+
+    /* Firefox no deja dibujarla: solo cambia el color */
+    @supports not selector(::-webkit-scrollbar) {
+        html {
+            scrollbar-color: #e6bf55 transparent;
+        }
+    }
+}
+
 /* El vidrio translúcido */
 .glass {
     background: var(--vidrio);
@@ -160,16 +215,24 @@ img {
 /* ==========================================================================
    Temporadas
    ========================================================================== */
+/* Bastón de caramelo */
+.navidad {
+    --barra: repeating-linear-gradient(-45deg, #fff 0 7px, #d3222a 7px 14px);
+}
+
 .patrias {
     --cuerda: #fff;
+    --barra: linear-gradient(#d3222a 0 33.3%, #fff 33.3% 66.6%, #2459b8 66.6%);
 }
 
 .patrias.light-mode {
     --cuerda: #1c3d78;
 }
 
+/* Dulce de maíz */
 .halloween {
     --cuerda: #b9a7d8;
+    --barra: linear-gradient(#fff4dc 0 26%, #ff8a1f 26% 68%, #ffcb3d 68%);
 }
 
 .halloween.light-mode {
