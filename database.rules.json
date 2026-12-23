@@ -1,0 +1,20 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "visitas": {
+      ".read": "auth != null && auth.uid === 'PEGA_AQUI_TU_CODIGO'",
+      "$fecha": {
+        ".write": "auth != null && $fecha.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/) && newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
+      }
+    },
+    "visitasDetalladas": {
+      ".read": "auth != null && auth.uid === 'PEGA_AQUI_TU_CODIGO'",
+      "$fecha": {
+        "$visita": {
+          ".write": "auth != null && $fecha.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/) && !data.exists() && newData.hasChildren(['timestamp', 'tipo'])"
+        }
+      }
+    }
+  }
+}

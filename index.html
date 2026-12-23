@@ -56,270 +56,129 @@
             content="https://elrestauranteelparque.netlify.app/img/preview.png"
         />
 
-        <!-- Animate On Scroll Library -->
-        <link
-            href="https://unpkg.com/aos@2.3.1/dist/aos.css"
-            rel="stylesheet"
-        />
-
-        <link rel="stylesheet" href="style.css" />
-        <link
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
-            rel="stylesheet"
-        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap"
             rel="stylesheet"
         />
+        <link rel="stylesheet" href="style.css" />
+
+        <!-- Google Analytics -->
+        <script
+            async
+            src="https://www.googletagmanager.com/gtag/js?id=G-J1VTSB7MC2"
+        ></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag("js", new Date());
+
+            gtag("config", "G-J1VTSB7MC2");
+        </script>
     </head>
-
-    <!-- Pega esto en el <head> de tu HTML -->
-    <script
-        async
-        src="https://www.googletagmanager.com/gtag/js?id=G-J1VTSB7MC2"
-    ></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-        gtag("js", new Date());
-
-        gtag("config", "G-J1VTSB7MC2");
-    </script>
-
-    <script type="module">
-        // ✅ Importar desde la CDN
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js";
-        import {
-            getDatabase,
-            ref,
-            get,
-            set,
-            push,
-            runTransaction,
-        } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-database.js";
-        import {
-            getAuth,
-            signInAnonymously,
-        } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
-
-        // Configuración Firebase
-        const firebaseConfig = {
-            apiKey: "AIzaSyBzFeSriMLjxf-bx2NLi5KpzgEEKPGo0fQ",
-            authDomain: "contadorvisitas-77017.firebaseapp.com",
-            databaseURL:
-                "https://contadorvisitas-77017-default-rtdb.firebaseio.com",
-            projectId: "contadorvisitas-77017",
-            storageBucket: "contadorvisitas-77017.appspot.com",
-            messagingSenderId: "916356938625",
-            appId: "1:916356938625:web:9d09f8177a290cca51c680",
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const db = getDatabase(app);
-        const auth = getAuth(app);
-
-        signInAnonymously(auth)
-            .then(() => {
-                console.log("✅ Usuario anónimo autenticado");
-
-                // Fecha actual YYYY-MM-DD
-                const fechaHoy = new Date().toLocaleDateString("sv-SE", {
-                    timeZone: "America/Panama",
-                });
-
-                const visitasRef = ref(db, "visitas/" + fechaHoy);
-                const visitasDetalladasRef = ref(
-                    db,
-                    "visitasDetalladas/" + fechaHoy
-                );
-
-                // Solo contar visita si no ha sido contada hoy
-                if (!document.cookie.includes("visitaHoy=" + fechaHoy)) {
-                    runTransaction(visitasRef, (current) => (current || 0) + 1)
-                        .then(() => {
-                            document.cookie = `visitaHoy=${fechaHoy}; max-age=315360000; path=/`;
-                            console.log(
-                                `✅ Visita contada usando transaction en ${fechaHoy}`
-                            );
-
-                            // Agregar detalles de la visita con push()
-                            const nuevaVisitaRef = push(visitasDetalladasRef);
-                            const visitaDetalles = {
-                                marca: navigator.vendor || "Unknown",
-                                modelo: navigator.userAgentData
-                                    ? navigator.userAgentData.mobile
-                                        ? "Mobile"
-                                        : "Desktop"
-                                    : "Unknown",
-                                navegador: navigator.userAgent,
-                                sistema: navigator.platform,
-                                timestamp: new Date().toISOString(),
-                                tipo: /Mobi|Android/i.test(navigator.userAgent)
-                                    ? "mobile"
-                                    : "desktop",
-                            };
-                            console.log(
-                                "Intentando guardar detalles:",
-                                visitaDetalles
-                            );
-
-                            set(nuevaVisitaRef, visitaDetalles)
-                                .then(() => {
-                                    console.log(
-                                        "✅ Detalles de visita guardados",
-                                        visitaDetalles
-                                    );
-                                })
-                                .catch((error) => {
-                                    console.error(
-                                        "❌ Error al guardar detalles de visita:",
-                                        error
-                                    );
-                                });
-                        })
-                        .catch((error) => {
-                            console.error(
-                                "❌ Error en transaction de visitas:",
-                                error
-                            );
-                        });
-                } else {
-                    console.log("ℹ️ Ya fue contada la visita de hoy.");
-                }
-
-                // Mostrar visitas por día
-                const totalRef = ref(db, "visitas");
-
-                get(totalRef).then((snapshot) => {
-                    if (snapshot.exists()) {
-                        const data = snapshot.val();
-                        console.log("📊 Visitas por día:");
-
-                        let total = 0;
-                        for (const fecha in data) {
-                            console.log(`${fecha}: ${data[fecha]} visitas`);
-
-                            total += data[fecha];
-                        }
-
-                        console.log(`📈 Total de visitas: ${total}`);
-                    } else {
-                        console.log("🚫 No hay datos de visitas aún.");
-                    }
-                });
-            })
-            .catch((error) => {
-                console.error(
-                    "❌ Error en autenticación anónima:",
-                    error.code,
-                    error.message
-                );
-            });
-    </script>
 
     <body class="dark-mode">
         <div id="progressBar"></div>
 
+        <!-- Fondo que toma el color del plato o la categoría que se está viendo -->
+        <div class="ambiente" aria-hidden="true"><i></i><i></i></div>
+
+        <!-- Adorno de temporada (Navidad, Fiestas Patrias, Halloween) -->
+        <div class="guirnalda" id="guirnalda" aria-hidden="true"></div>
+
+        <header class="cabecera">
+            <p class="marca">Restaurante <b>El Parque</b></p>
+            <div class="controles">
+                <button
+                    id="seasonToggle"
+                    class="glass season-toggle"
+                    role="switch"
+                    aria-checked="true"
+                    hidden
+                >
+                    <span class="season-icon"></span>
+                    <span class="season-name"></span>
+                    <i class="interruptor"></i>
+                </button>
+                <button
+                    id="langToggle"
+                    class="glass toggle-btn"
+                    aria-label="Toggle Language"
+                >
+                    <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+                    </svg>
+                    <span>EN</span>
+                </button>
+                <button
+                    id="themeToggle"
+                    class="glass toggle-btn"
+                    aria-label="Toggle Theme"
+                >
+                    <svg class="icono icono-sol" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" />
+                        <path d="M12 2v2M12 20v2M4 4l1.5 1.5M18.5 18.5 20 20M2 12h2M20 12h2M4 20l1.5-1.5M18.5 5.5 20 4" />
+                    </svg>
+                    <svg class="icono icono-luna" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
         <main>
             <section class="hero" id="welcome">
-                <nav data-aos="zoom-in-left">
-                    <button
-                        id="langToggle"
-                        class="glass-btn toggle-btn"
-                        aria-label="Toggle Language"
-                    >
-                        <i class="fas fa-globe"></i>
-                        <span>EN</span>
-                    </button>
-                    <button
-                        id="themeToggle"
-                        class="glass-btn toggle-btn"
-                        aria-label="Toggle Theme"
-                    >
-                        <i class="fas fa-sun"></i>
-                    </button>
-                </nav>
-
                 <div class="hero-content">
-                    <h1 data-aos="fade-left">Welcome to our Restaurant</h1>
-                    <div
-                        data-aos="flip-left"
-                        data-aos-easing="ease-out-cubic"
-                        data-aos-duration="1300"
-                        class="opening-hours"
-                    >
-                        <i class="far fa-clock"></i>
+                    <h1>Welcome to our Restaurant</h1>
+                    <div class="opening-hours">
+                        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 7v5l3 2" />
+                        </svg>
                         <p>
                             Open: Mon - Sun <br />
                             9:30 a.m. - 8:00 p.m. <br />
                             <strong> Wed: 9:30 a.m. - 4:00 p.m.</strong>
                         </p>
                     </div>
-                    <a
-                        data-aos="fade-right"
-                        href="#menuGrid"
-                        class="view-menu-btn"
-                    >
-                        <span>View Menu</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
+                    <a href="#menuGrid" class="view-menu-btn">View Menu</a>
                 </div>
+
+                <!-- Plato que va rotando en la portada -->
+                <div class="hero-plato" id="heroPlato"></div>
             </section>
-
-            <div class="category-filter-bar">
-                <div class="category-filter">
-                    <button
-                        class="filter-btn glass-btn"
-                        data-category="appetizers"
-                    ></button>
-                    <button
-                        class="filter-btn glass-btn"
-                        data-category="mains"
-                    ></button>
-                    <button
-                        class="filter-btn glass-btn"
-                        data-category="sea foods"
-                    ></button>
-                    <button
-                        class="filter-btn glass-btn"
-                        data-category="soups"
-                    ></button>
-                    <button
-                        class="filter-btn glass-btn"
-                        data-category="dessert"
-                    ></button>
-                    <button
-                        class="filter-btn glass-btn"
-                        data-category="breakfasts"
-                    ></button>
-                    <button
-                        class="filter-btn glass-btn"
-                        data-category="trays"
-                    ></button>
-                </div>
-            </div>
-
-            <button id="scrollToTop" class="scroll-to-top">
-                <i class="fas fa-arrow-up"></i>
-            </button>
 
             <div class="menu-grid" id="menuGrid">
                 <!-- Menu items will be dynamically loaded here -->
             </div>
         </main>
 
-        <footer data-aos="fade-up-right">
+        <footer>
             &copy; <span id="year">2025</span> Restaurante El Parque. Todos los derechos reservados.
         </footer>
 
+        <nav class="category-filter-bar glass" aria-label="Menu">
+            <div class="category-filter"></div>
+        </nav>
+
+        <button
+            id="scrollToTop"
+            class="scroll-to-top glass toggle-btn"
+            aria-label="Back to top"
+        >
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 19V5M6 11l6-6 6 6" />
+            </svg>
+        </button>
+
+        <!-- Detalle del plato (en computadora se abre al tocarlo) -->
+        <dialog id="ficha" aria-labelledby="fichaNombre"></dialog>
+
         <script type="module" src="js/script.js"></script>
-        <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-        <script>
-            AOS.init();
-        </script>
+        <script type="module" src="js/contador.js"></script>
     </body>
 </html>

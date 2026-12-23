@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Visitas - Restaurante El Parque</title>
+        <meta name="robots" content="noindex, nofollow" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/img/icons/cutlery (1).png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="/visitas/visitas.css" />
+    </head>
+
+    <body>
+        <!-- 1. Entrada -->
+        <main class="entrada" id="entrada" hidden>
+            <div class="vidrio">
+                <h1>Visitas</h1>
+                <p id="mensaje">Solo la cuenta del dueño puede ver estos datos.</p>
+                <button class="boton" id="entrar">Entrar con Google</button>
+                <p class="error" id="error" role="alert"></p>
+            </div>
+        </main>
+
+        <!-- 2. Datos -->
+        <main class="datos" id="datos" hidden>
+            <header>
+                <h1>Visitas</h1>
+                <button class="vidrio salir" id="salir">Salir</button>
+            </header>
+
+            <section class="vidrio resumen" id="resumen" aria-label="Resumen"></section>
+
+            <section class="vidrio grafica">
+                <h2>Visitas por día, últimos 30 días</h2>
+                <div class="plano">
+                    <div id="lineas"></div>
+                    <div class="barras" id="barras"></div>
+                    <div class="globo" id="globo" role="status" hidden></div>
+                </div>
+                <div class="fechas" id="fechas"></div>
+            </section>
+
+            <section class="vidrio lista">
+                <h2>Todos los días</h2>
+                <ol id="lista"></ol>
+                <button class="mas" id="mas">Ver todos los días</button>
+            </section>
+        </main>
+
+        <footer id="cuenta" hidden>
+            Código de tu cuenta: <code id="codigo"></code>
+            <button id="copiar">Copiar</button>
+        </footer>
+
+        <script type="module" src="/visitas/visitas.js"></script>
+    </body>
+</html>
