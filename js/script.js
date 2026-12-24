@@ -246,34 +246,51 @@ const platosDePortada = [
     .filter(Boolean);
 if (!platosDePortada.length) platosDePortada.push([0, 0]);
 
+heroPlato.innerHTML = '<button class="tapa"></button>';
+const tapa = heroPlato.firstElementChild;
 let platoActual = 0;
 
-function mostrarPlatoDePortada(siguiente) {
-    const anterior = heroPlato.querySelector("img:last-of-type");
-    platoActual = siguiente % platosDePortada.length;
-    const [categoria, indice] = platosDePortada[platoActual];
+function fotoDePortada(numero) {
+    const [categoria, indice] = platosDePortada[numero];
+    const foto = new Image();
+    foto.alt = "";
+    foto.src = menuItems[categoria].items[indice].image;
+    return foto;
+}
+
+// Con "suave", el plato nuevo se funde con el anterior; sin él, se cambia al momento.
+// Sin foto nueva se queda la que está y solo cambian los textos (al cambiar de idioma)
+function mostrarPlatoDePortada(numero, foto = tapa.querySelector("img:not(.sale)"), suave = false) {
+    platoActual = numero;
+    const [categoria, indice] = platosDePortada[numero];
     const item = menuItems[categoria].items[indice];
 
-    heroPlato.innerHTML = `
-        <button class="tapa" data-plato="${categoria},${indice}">
-            <img src="${item.image}" alt="">
-            <span class="tapa-precio">${precioCorto(item)}</span>
-            <span class="tapa-nombre">${item.name[currentLang]}</span>
-        </button>`;
-
-    // El plato que sale se va por un lado mientras entra el nuevo
-    const nueva = heroPlato.querySelector("img");
-    if (anterior && anterior.src !== nueva.src) {
-        anterior.classList.add("sale");
-        nueva.before(anterior);
-        nueva.parentElement.classList.add("cambia");
-    }
+    tapa.querySelectorAll(".sale").forEach((resto) => resto.remove());
+    const anteriores = [...tapa.children].filter((elemento) => elemento !== foto);
+    tapa.dataset.plato = `${categoria},${indice}`;
+    if (!foto.isConnected) tapa.append(foto);
+    tapa.insertAdjacentHTML(
+        "beforeend",
+        `<span class="tapa-precio">${precioCorto(item)}</span>
+        <span class="tapa-nombre">${item.name[currentLang]}</span>`
+    );
     cenirLetrero();
+
+    for (const anterior of anteriores) {
+        if (!suave) {
+            anterior.remove();
+            continue;
+        }
+        anterior.classList.remove("llega");
+        anterior.classList.add("sale");
+        anterior.addEventListener("animationend", () => anterior.remove());
+    }
+    if (suave) tapa.querySelectorAll(":scope > :not(.sale)").forEach((nuevo) => nuevo.classList.add("llega"));
 }
 
 // Si el nombre baja a dos líneas, el letrero se encoge hasta el ancho del texto
 function cenirLetrero() {
-    const letrero = heroPlato.querySelector(".tapa-nombre");
+    const letrero = tapa.querySelector(".tapa-nombre:not(.sale)");
     const texto = document.createRange();
     letrero.style.width = "";
     texto.selectNodeContents(letrero);
@@ -283,10 +300,28 @@ function cenirLetrero() {
 document.fonts.ready.then(cenirLetrero);
 addEventListener("resize", cenirLetrero);
 
+// La foto que sigue se baja y se prepara antes de su turno: así, en el teléfono,
+// ya está lista cuando empieza el cambio y no aparece de golpe
+let siguiente = null;
+
+function prepararSiguiente() {
+    const numero = (platoActual + 1) % platosDePortada.length;
+    const foto = fotoDePortada(numero);
+    siguiente = { numero, foto, lista: false };
+    const esta = siguiente;
+    foto.decode().then(
+        () => (esta.lista = true),
+        () => siguiente === esta && (siguiente = null) // Falló la descarga: se intenta en el próximo turno
+    );
+}
+
 setInterval(() => {
     const seVe = scrollY < innerHeight / 2 && !document.hidden && !ficha.open;
     if (!seVe || menosMovimiento.matches || heroPlato.contains(document.activeElement)) return;
-    mostrarPlatoDePortada(platoActual + 1);
+    if (!siguiente) prepararSiguiente();
+    if (!siguiente.lista) return;
+    mostrarPlatoDePortada(siguiente.numero, siguiente.foto, true);
+    prepararSiguiente();
     actualizarScroll();
 }, 2800);
 
@@ -439,7 +474,8 @@ actualizarTextos();
 actualizarTemporada();
 updateFilterButtons();
 renderMenu();
-mostrarPlatoDePortada(0);
+mostrarPlatoDePortada(0, fotoDePortada(0));
+if (!menosMovimiento.matches) prepararSiguiente();
 actualizarScroll();
 document.fonts?.ready.then(moverIndicador);
 

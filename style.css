@@ -777,6 +777,7 @@ main {
 
 .tapa {
     position: relative;
+    isolation: isolate;
     display: block;
     width: 100%;
     max-width: 640px;
@@ -803,37 +804,56 @@ main {
     left: 0;
     width: 100%;
     aspect-ratio: 4 / 3;
+    will-change: transform, opacity;
 }
 
-.tapa .sale {
-    opacity: 0;
-    animation: se-va 0.45s;
+/* Cambio de plato: el que sale y el que llega se cruzan y se funden */
+.tapa img.sale {
+    animation: se-va 0.7s cubic-bezier(0.45, 0, 0.55, 1) forwards;
 }
 
-.tapa.cambia img:not(.sale) {
-    animation: llega 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+.tapa img.llega {
+    animation: llega 1s cubic-bezier(0.3, 0.1, 0.2, 1) backwards;
+}
+
+.tapa span.sale {
+    animation: desaparece 0.35s 0.35s forwards;
+}
+
+.tapa span.llega {
+    animation: aparece 0.5s 0.15s backwards;
 }
 
 @keyframes se-va {
-    from {
-        opacity: 1;
-    }
     to {
         opacity: 0;
-        transform: translateX(-7%) rotate(-5deg);
+        transform: translateX(-6%) rotate(-4deg);
     }
 }
 
 @keyframes llega {
     from {
         opacity: 0;
-        transform: translateX(7%) rotate(5deg);
+        transform: translateX(6%) rotate(4deg);
+    }
+}
+
+@keyframes aparece {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes desaparece {
+    to {
+        opacity: 0;
     }
 }
 
 /* Precio: un sello sobre el marco */
 .tapa-precio {
     position: absolute;
+    z-index: 1;
     top: -6.5%;
     right: 5.5%;
     width: clamp(78px, 21%, 118px);
@@ -858,6 +878,7 @@ main {
 /* Nombre: un letrero del ancho de su texto */
 .tapa-nombre {
     position: absolute;
+    z-index: 1;
     top: 95%;
     left: 50%;
     width: max-content;
