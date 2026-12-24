@@ -947,7 +947,7 @@ main {
     position: relative;
     isolation: isolate;
     border-radius: 28px;
-    text-align: center;
+    text-align: left;
     transition: transform 0.2s;
 }
 
@@ -963,7 +963,7 @@ main {
 button.menu-item {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
 }
 
 @media (hover: hover) {
@@ -999,6 +999,7 @@ button.menu-item {
     box-shadow: inset 0 0 0 2px #ffdf8a, inset 0 0 0 4px var(--sello), inset 0 0 0 5px #e0a940, 0 10px 20px -8px rgba(0, 0, 0, 0.75);
     font: 800 19px/1.05 var(--textos);
     font-variant-numeric: tabular-nums;
+    text-align: center;
     transform: rotate(7deg);
 }
 
@@ -1018,6 +1019,32 @@ button.menu-item {
     font-size: 15px;
     line-height: 1.45;
     color: var(--texto-suave);
+}
+
+/* Notas del plato: piezas, salsas, disponibilidad */
+.notas {
+    margin-top: 12px;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+    list-style: none;
+    color: var(--texto-suave);
+}
+
+.notas li {
+    position: relative;
+    padding-left: 20px;
+}
+
+.notas li::before {
+    content: "";
+    position: absolute;
+    top: 0.55em;
+    left: 3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--acento);
 }
 
 /* Lista de variantes con su precio */
@@ -1093,9 +1120,12 @@ button.menu-item {
         font-weight: 650;
     }
 
-    .menu-item .variants {
-        padding: 0 6px;
-        text-align: left;
+    .menu-item :is(.notas, .variants, .variants-title) {
+        padding-inline: 6px;
+    }
+
+    .menu-item .notas {
+        font-size: 17px;
     }
 
     .menu-item .variants li {
@@ -1199,6 +1229,12 @@ button.menu-item {
     visibility: hidden;
     transform: translateY(140px);
     transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1), visibility 0s 0.45s;
+}
+
+.scroll-to-top .icono {
+    width: 34px;
+    height: 34px;
+    stroke-width: 2.1;
 }
 
 .en-menu .scroll-to-top {

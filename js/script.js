@@ -123,9 +123,20 @@ function detalleDePrecio(item, titulo) {
         </ul>`;
 }
 
+// En los datos, lo que va después de un salto (<br>) es una nota aparte
+function partesDeDescripcion(item) {
+    const [texto, ...notas] = (item.description?.[currentLang] || "").split(/(?:\s*<br\s*\/?>\s*)+/);
+    return { texto, notas: notas.filter(Boolean) };
+}
+
+function descripcionCompleta(item) {
+    const { texto, notas } = partesDeDescripcion(item);
+    const lista = notas.map((nota) => `<li>${nota}</li>`).join("");
+    return `<p class="description">${texto}</p>${lista && `<ul class="notas">${lista}</ul>`}`;
+}
+
 function createMenuItem(item, categoria, indice) {
     const nombre = item.name[currentLang];
-    const descripcion = item.description?.[currentLang] || "";
     const sello = precioCorto(item);
 
     // Móvil: una card por plato, con descripción, variantes y precio a la vista
@@ -134,7 +145,7 @@ function createMenuItem(item, categoria, indice) {
         <article class="menu-item">
             <img src="${item.image}" alt="${nombre}" loading="lazy">
             <h3 class="nombre">${nombre}</h3>
-            <p class="description">${descripcion}</p>
+            ${descripcionCompleta(item)}
             ${item.variants ? detalleDePrecio(item, "h4") : ""}
             <p class="sello">${sello}</p>
         </article>`;
@@ -145,7 +156,7 @@ function createMenuItem(item, categoria, indice) {
         <button class="menu-item" data-plato="${categoria},${indice}">
             <img src="${item.image}" alt="" loading="lazy">
             <span class="nombre">${nombre}</span>
-            <span class="resumen">${descripcion.replace(/<br\s*\/?>/g, " ")}</span>
+            <span class="resumen">${partesDeDescripcion(item).texto}</span>
             <span class="sello">${sello}</span>
         </button>`;
 }
@@ -196,7 +207,7 @@ function abrirFicha(categoria, indice) {
             </button>
             <div class="ficha-detalle">
                 <h2 id="fichaNombre">${item.name[currentLang]}</h2>
-                <p class="description">${item.description?.[currentLang] || ""}</p>
+                ${descripcionCompleta(item)}
                 ${detalleDePrecio(item, "h3")}
             </div>
         </div>`;
