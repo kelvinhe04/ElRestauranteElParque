@@ -1,4 +1,4 @@
-// Lo que cae o vuela detrás del menú en cada temporada:
+// Lo que cae o vuela detrás del menú: pétalos de ciruelo todo el año,
 // nieve en Navidad, confeti y fuegos artificiales en las patrias, murciélagos en Halloween.
 
 const lienzo = document.getElementById("particulas");
@@ -18,6 +18,32 @@ let antes = 0;
 let colorMurcielago = "#fff";
 
 const TIPOS = {
+    casa: {
+        porPantalla: 30,
+        crear: () => ({
+            r: azar(4, 8),
+            vy: azar(16, 34),
+            vx: azar(-18, -4),
+            giro: azar(0, 6),
+            vg: azar(-0.9, 0.9),
+            alfa: azar(0.45, 0.9),
+            color: uno(["#ffc3ae", "#ffe0cf", "#ff9f86"]),
+        }),
+        dibujar(p, t) {
+            ctx.translate(p.x + Math.sin(t * 0.8 + p.fase) * 22, p.y);
+            ctx.rotate(p.giro);
+            ctx.scale(1, 0.45 + 0.4 * Math.cos(t * 1.2 + p.fase)); // Se mece al caer
+            ctx.globalAlpha = p.alfa;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.moveTo(-p.r, 0);
+            ctx.quadraticCurveTo(-p.r * 0.2, -p.r, p.r, -p.r * 0.3);
+            ctx.lineTo(p.r * 0.72, 0);
+            ctx.lineTo(p.r, p.r * 0.3);
+            ctx.quadraticCurveTo(-p.r * 0.2, p.r, -p.r, 0);
+            ctx.fill();
+        },
+    },
     navidad: {
         porPantalla: 95,
         crear: () => {

@@ -14,7 +14,10 @@ body {
     --arriba: #7d1512;
     --abajo: #430a09;
     --luz: rgba(255, 116, 58, 0.24);
+    --resplandor: rgba(255, 178, 92, 0.36);
     --foto: #b92c21, #5f110e;
+    --disco: #ffe2a0, #eba63c 58%, #b8621a;
+    --sello: #a81a15;
     --tinte: rgba(42, 6, 5, 0.56);
     --texto: #fbf4ea;
     --texto-suave: #ecd3c8;
@@ -25,14 +28,12 @@ body {
     --brillo: rgba(255, 255, 255, 0.42);
     --filo: rgba(255, 255, 255, 0.14);
     --sombra: rgba(15, 0, 0, 0.8);
-    --hoja: linear-gradient(165deg, rgba(255, 240, 224, 0.15), rgba(255, 240, 224, 0.06));
-    --linea: rgba(255, 236, 214, 0.15);
     --cuerda: #f0c65f;
     --murcielago: #a98bea;
     color-scheme: dark;
 }
 
-/* Modo claro: el rojo se enciende y las cards son de vidrio blanco */
+/* Modo claro: el rojo se enciende y los vidrios son blancos */
 body.light-mode {
     --arriba: #bb241b;
     --abajo: #991712;
@@ -44,7 +45,7 @@ body.light-mode {
     --murcielago: #2c1547;
 }
 
-.light-mode :is(.glass, .menu-item) {
+.light-mode .glass {
     --texto: #2b0e0a;
     --texto-suave: #5a2f27;
     --acento: #a2161a;
@@ -53,8 +54,6 @@ body.light-mode {
     --brillo: #fff;
     --filo: rgba(255, 255, 255, 0.55);
     --sombra: rgba(70, 8, 4, 0.7);
-    --hoja: linear-gradient(165deg, rgba(255, 253, 247, 0.95), rgba(255, 243, 228, 0.84));
-    --linea: rgba(255, 255, 255, 0.6);
     color: var(--texto);
 }
 
@@ -120,27 +119,66 @@ img {
    Cursor y barra de scroll (solo con mouse; en el teléfono no se tocan)
    ========================================================================== */
 @media (hover: hover) and (pointer: fine) {
-    /* Palillos */
+    /* Palillos; sobre algo que se puede tocar, agarran un wantón.
+       La barra es una caña de bambú: los tramos se repiten enteros según el largo */
     body {
-        cursor: url("img/cursor/palillos.png") 2 2, auto;
-        cursor: image-set(url("img/cursor/palillos.png") 1x, url("img/cursor/palillos-2x.png") 2x) 2 2, auto;
+        --cursor: image-set(url("img/cursor/palillos.png") 1x, url("img/cursor/palillos-2x.png") 2x);
+        --cursor-toca: image-set(url("img/cursor/palillos-wanton.png") 1x, url("img/cursor/palillos-wanton-2x.png") 2x);
+        --barra: url("img/barra/bambu-punta.svg") bottom / 100% 4px no-repeat, url("img/barra/bambu.svg") top / 100% 42px no-repeat round;
+        cursor: var(--cursor) 2 2, auto;
     }
 
-    /* Sobre algo que se puede tocar, agarran un wantón */
+    /* Bastón de caramelo */
+    body.navidad {
+        --cursor: image-set(url("img/cursor/navidad.png") 1x, url("img/cursor/navidad-2x.png") 2x);
+        --cursor-toca: image-set(url("img/cursor/navidad-toca.png") 1x, url("img/cursor/navidad-toca-2x.png") 2x);
+        --barra: url("img/barra/navidad-punta.svg") top / 100% 8px no-repeat border-box,
+            url("img/barra/navidad-base.svg") bottom / 100% 8px no-repeat border-box,
+            url("img/barra/navidad.svg") top / 100% 24px no-repeat round padding-box;
+    }
+
+    /* Banderita de Panamá */
+    body.patrias {
+        --cursor: image-set(url("img/cursor/patrias.png") 1x, url("img/cursor/patrias-2x.png") 2x);
+        --cursor-toca: image-set(url("img/cursor/patrias-toca.png") 1x, url("img/cursor/patrias-toca-2x.png") 2x);
+        --barra: url("img/barra/patrias-punta.svg") top / 100% 8px no-repeat border-box,
+            url("img/barra/patrias-base.svg") bottom / 100% 8px no-repeat border-box,
+            url("img/barra/patrias.svg") top / 100% 78px no-repeat round padding-box;
+    }
+
+    /* Escoba de bruja; la barra es un hueso */
+    body.halloween {
+        --cursor: image-set(url("img/cursor/halloween.png") 1x, url("img/cursor/halloween-2x.png") 2x);
+        --cursor-toca: image-set(url("img/cursor/halloween-toca.png") 1x, url("img/cursor/halloween-toca-2x.png") 2x);
+        --barra: url("img/barra/halloween-punta.svg") top / 100% 14px no-repeat border-box,
+            url("img/barra/halloween-base.svg") bottom / 100% 14px no-repeat border-box,
+            url("img/barra/halloween.svg") top / 100% 24px no-repeat round padding-box;
+    }
+
     a,
     button {
-        cursor: url("img/cursor/palillos-wanton.png") 3 3, pointer;
-        cursor: image-set(url("img/cursor/palillos-wanton.png") 1x, url("img/cursor/palillos-wanton-2x.png") 2x) 3 3, pointer;
+        cursor: var(--cursor-toca) 3 3, pointer;
     }
 
-    /* La barra es una caña de bambú: los tramos se repiten enteros según el largo */
     ::-webkit-scrollbar {
         width: 16px;
     }
 
     ::-webkit-scrollbar-thumb {
         min-height: 128px;
-        background: url("img/barra/bambu-punta.svg") bottom / 100% 4px no-repeat, url("img/barra/bambu.svg") top / 100% 42px no-repeat round;
+        background: var(--barra);
+    }
+
+    /* Espacio de las dos puntas */
+    .fiesta::-webkit-scrollbar-thumb,
+    .fiesta ::-webkit-scrollbar-thumb {
+        border: solid transparent;
+        border-width: 8px 0;
+    }
+
+    .halloween::-webkit-scrollbar-thumb,
+    .halloween ::-webkit-scrollbar-thumb {
+        border-width: 13px 0;
     }
 
     /* Detrás de la caña sigue el mismo fondo de la página */
@@ -156,6 +194,18 @@ img {
     @supports not selector(::-webkit-scrollbar) {
         html {
             scrollbar-color: #8fb84e transparent;
+        }
+
+        html:has(.navidad) {
+            scrollbar-color: #ff5a5f transparent;
+        }
+
+        html:has(.patrias) {
+            scrollbar-color: #fff transparent;
+        }
+
+        html:has(.halloween) {
+            scrollbar-color: #efe6d2 transparent;
         }
     }
 }
@@ -203,9 +253,7 @@ img {
     mask-image: linear-gradient(90deg, #000, transparent 38%, transparent 62%, #000);
 }
 
-/* Los platos están recortados: este es el color que llevan detrás */
-.menu-item img,
-.tapa img,
+/* Los platos están recortados: este es el color que llevan detrás en la ficha */
 .ficha-hoja > img {
     background: radial-gradient(74% 92% at 50% 42%, var(--foto));
 }
@@ -214,6 +262,10 @@ img {
    Temporadas
    ========================================================================== */
 /* Colores: siguen siendo uno solo para toda la página */
+body.fiesta {
+    --disco: var(--foto);
+}
+
 body.navidad {
     --arriba: #851019;
     --abajo: #42070d;
@@ -230,7 +282,9 @@ body.patrias {
     --arriba: #17489f;
     --abajo: #081b45;
     --luz: rgba(122, 178, 255, 0.3);
+    --resplandor: rgba(150, 200, 255, 0.38);
     --foto: #cc2a3b, #6f0e19;
+    --sello: #123a80;
     --tinte: rgba(5, 16, 46, 0.5);
     --texto-suave: #e3ecfc;
     --acento: #fff;
@@ -250,7 +304,9 @@ body.halloween {
     --arriba: #43207a;
     --abajo: #170b2a;
     --luz: rgba(255, 140, 40, 0.2);
+    --resplandor: rgba(255, 150, 50, 0.38);
     --foto: #e57d1c, #7c2f07;
+    --sello: #43207a;
     --tinte: rgba(16, 5, 34, 0.5);
     --texto-suave: #e0d3f3;
     --acento: #ffb056;
@@ -263,25 +319,24 @@ body.halloween.light-mode {
     --abajo: #452380;
     --luz: rgba(255, 150, 60, 0.2);
     --texto-suave: #f5eefe;
+    --acento: #ffcb8a;
     --foto: #f79b36, #c4560b;
     --cuerda: #e2d4fb;
 }
 
-.patrias.light-mode :is(.glass, .menu-item) {
+.patrias.light-mode .glass {
     --texto: #0c1c3d;
     --texto-suave: #34456b;
     --acento: #b8141f;
     --vidrio: linear-gradient(165deg, rgba(255, 255, 255, 0.93), rgba(230, 239, 255, 0.72));
-    --hoja: linear-gradient(165deg, rgba(255, 255, 255, 0.94), rgba(232, 241, 255, 0.85));
     --sombra: rgba(4, 18, 58, 0.7);
 }
 
-.halloween.light-mode :is(.glass, .menu-item) {
+.halloween.light-mode .glass {
     --texto: #211038;
     --texto-suave: #4d3a68;
     --acento: #8a3c00;
     --vidrio: linear-gradient(165deg, rgba(255, 253, 255, 0.92), rgba(240, 228, 255, 0.72));
-    --hoja: linear-gradient(165deg, rgba(255, 253, 255, 0.93), rgba(242, 233, 255, 0.85));
     --sombra: rgba(24, 6, 58, 0.7);
 }
 
@@ -344,18 +399,22 @@ body.halloween.light-mode {
     }
 }
 
-/* Paisaje debajo de la portada; el saludo va debajo del dibujo para que se lea */
+/* Paisaje debajo de la portada. En temporada lleva un saludo debajo del dibujo */
 .escena {
     height: clamp(200px, 22.5vw, 440px);
-    margin: clamp(-150px, -8vw, -44px) 0 clamp(64px, 6.4vw, 120px);
+    margin: clamp(-150px, -8vw, -44px) 0 0;
     padding: 0 var(--margen);
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    background: center bottom / cover no-repeat;
+    background: url("img/casa/escena.svg") center bottom / cover no-repeat;
     color: var(--acento);
     font: 400 clamp(26px, 3vw, 50px) / 1.1 var(--titulos);
     text-align: center;
+}
+
+.fiesta .escena {
+    margin-bottom: clamp(64px, 6.4vw, 120px);
 }
 
 .escena span {
@@ -378,18 +437,18 @@ body.halloween.light-mode {
     background: #1c50a3;
 }
 
-/* Gorro sobre la foto de la portada */
+/* Gorro sobre el marco redondo de la portada */
 .fiesta .hero-plato::before {
     content: "";
     position: absolute;
-    top: clamp(-74px, -5vw, -36px);
-    left: clamp(-44px, -2.6vw, -10px);
+    top: -5%;
+    left: 8%;
     z-index: 2;
-    width: clamp(92px, 11vw, 158px);
+    width: 27%;
     aspect-ratio: 170 / 140;
     background: center / contain no-repeat;
     pointer-events: none;
-    transform: rotate(-20deg);
+    transform: rotate(-36deg);
     transform-origin: 50% 90%;
     animation: gorro 5s ease-in-out infinite;
 }
@@ -408,23 +467,19 @@ body.halloween.light-mode {
 
 @keyframes gorro {
     50% {
-        transform: rotate(-15deg);
+        transform: rotate(-31deg);
     }
 }
 
 /* Adorno en el título de cada categoría */
-.fiesta .category-header::before {
+.category-header::before {
     content: "";
     position: absolute;
     top: -40px;
     left: calc(50% - 38px);
     width: 76px;
     height: 76px;
-    background: center / contain no-repeat;
-}
-
-.fiesta .category-header {
-    padding-top: 48px;
+    background: url("img/casa/titulo.svg") center / contain no-repeat;
 }
 
 .navidad .category-header::before {
@@ -439,69 +494,53 @@ body.halloween.light-mode {
     background-image: url("img/temporadas/halloween-titulo.svg");
 }
 
-/* Las cards también se visten */
-.fiesta .menu-item::before {
+/* El sello del precio se pone el gorro de la temporada */
+.fiesta .sello::before {
     content: "";
     position: absolute;
-    z-index: 1;
-    pointer-events: none;
+    background: center / contain no-repeat;
 }
 
-.navidad .menu-item::before {
-    top: -13px;
-    left: 2px;
-    right: 2px;
-    height: 44px;
-    background: url("img/temporadas/navidad-card.svg") center / 100% 100% no-repeat;
+.navidad .sello::before {
+    top: -40%;
+    left: -6%;
+    width: 78%;
+    aspect-ratio: 1.25;
+    background-image: url("img/temporadas/navidad-gorro.svg");
+    transform: rotate(-16deg);
 }
 
-.navidad .menu-item:nth-child(even)::before {
-    transform: scaleX(-1);
+.patrias .sello::before {
+    top: -36%;
+    left: 2%;
+    width: 96%;
+    aspect-ratio: 1.9;
+    background-image: url("img/temporadas/patrias-gorro.svg");
+    transform: rotate(-9deg);
 }
 
-.patrias .menu-item::before {
-    top: -3px;
-    left: 8px;
-    right: 8px;
-    height: 54px;
-    background: url("img/temporadas/patrias-card.svg") center / 100% 100% no-repeat;
+.halloween .sello::before {
+    top: -52%;
+    left: -4%;
+    width: 96%;
+    aspect-ratio: 1.35;
+    background-image: url("img/temporadas/halloween-gorro.svg");
+    transform: rotate(-14deg);
 }
 
-.halloween .menu-item::before {
-    top: 0;
-    right: 0;
-    width: 132px;
-    height: 132px;
-    border-radius: 0 32px 0 0;
-    background: url("img/temporadas/halloween-card.svg") center / contain no-repeat;
-    -webkit-mask-image: radial-gradient(circle at 100% 0, #000 70%, transparent);
-    mask-image: radial-gradient(circle at 100% 0, #000 70%, transparent);
-}
-
-.halloween .menu-item:nth-child(even)::before {
-    right: auto;
-    left: 0;
-    transform: scaleX(-1);
-}
-
-/* Una araña cuelga de una de cada tres */
+/* Una araña cuelga detrás de uno de cada tres platos */
 .halloween .menu-item:nth-child(3n + 1)::after {
     content: "";
     position: absolute;
-    top: 6px;
-    right: 34px;
-    z-index: 1;
+    z-index: -1;
+    top: -26px;
+    left: 12px;
     width: 30px;
-    height: 106px;
+    height: 118px;
     background: url("img/temporadas/halloween-arana.svg") center / contain no-repeat;
     pointer-events: none;
     transform-origin: 50% 0;
     animation: cuelga 4s ease-in-out infinite;
-}
-
-.halloween .menu-item:nth-child(6n + 4)::after {
-    right: auto;
-    left: 34px;
 }
 
 @keyframes cuelga {
@@ -667,22 +706,19 @@ body.halloween.light-mode {
    ========================================================================== */
 .hero {
     max-width: 1280px;
-    min-height: 100vh;
-    min-height: 100svh;
+    min-height: calc(100vh - clamp(150px, 15vw, 300px));
+    min-height: calc(100svh - clamp(150px, 15vw, 300px));
     margin: auto;
-    padding: 90px var(--margen) 40px;
+    padding: 96px var(--margen) clamp(64px, 7vw, 130px);
     display: grid;
     align-content: center;
     gap: 26px;
 }
 
 .fiesta .hero {
-    min-height: calc(100svh - clamp(150px, 15vw, 300px));
     padding-top: 164px;
-    padding-bottom: clamp(56px, 7vw, 130px);
 }
 
-/* Encima de la sombra de la foto */
 .hero-content {
     position: relative;
     z-index: 1;
@@ -737,45 +773,98 @@ body.halloween.light-mode {
     position: relative;
     display: block;
     width: 100%;
-    border-radius: 34px;
-    overflow: hidden;
-    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.75);
+    max-width: 640px;
+    margin: 0 auto 46px;
+    aspect-ratio: 100 / 80;
+    border-radius: 40px;
     transition: transform 0.2s;
 }
 
+/* Puerta redonda de jardín chino: disco de color y marco dorado */
+.tapa::before {
+    content: "";
+    position: absolute;
+    inset: 0 10%;
+    border-radius: 50%;
+    background: url("img/casa/puerta.svg") center / cover, radial-gradient(circle at 50% 38%, var(--disco));
+    box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.75);
+}
+
+/* El plato va suelto y se sale del marco por los lados */
 .tapa img {
+    position: absolute;
+    top: 0.5%;
+    left: 0;
     width: 100%;
     aspect-ratio: 4 / 3;
-    object-fit: cover;
 }
 
 .tapa .sale {
-    position: absolute;
-    inset: 0;
+    opacity: 0;
+    animation: se-va 0.45s;
 }
 
 .tapa.cambia img:not(.sale) {
-    position: relative;
-    animation: aparece 0.9s;
+    animation: llega 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
 }
 
-@keyframes aparece {
+@keyframes se-va {
     from {
+        opacity: 1;
+    }
+    to {
         opacity: 0;
+        transform: translateX(-7%) rotate(-5deg);
     }
 }
 
-.tapa-texto {
+@keyframes llega {
+    from {
+        opacity: 0;
+        transform: translateX(7%) rotate(5deg);
+    }
+}
+
+/* Precio: un sello sobre el marco */
+.tapa-precio {
     position: absolute;
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
-    padding: 13px 18px;
-    border-radius: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
+    top: -6.5%;
+    right: 5.5%;
+    width: clamp(78px, 21%, 118px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: grid;
+    place-content: center;
+    color: #fff8ea;
+    background: var(--sello);
+    box-shadow: inset 0 0 0 2px #ffdf8a, inset 0 0 0 5px var(--sello), inset 0 0 0 6px #e0a940, 0 12px 24px -10px rgba(0, 0, 0, 0.8);
+    font: 800 clamp(19px, 2vw, 26px) / 1.05 var(--textos);
+    text-align: center;
+    transform: rotate(7deg);
+}
+
+.tapa-precio small {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Nombre: un letrero del ancho de su texto */
+.tapa-nombre {
+    position: absolute;
+    top: 95%;
+    left: 50%;
+    width: max-content;
+    max-width: 80%;
+    padding: 10px 20px 11px;
+    border-radius: 10px;
+    color: #fff8ea;
+    background: var(--sello);
+    box-shadow: inset 0 0 0 2px #ffdf8a, inset 0 0 0 5px var(--sello), inset 0 0 0 6px #e0a940, 0 14px 26px -12px rgba(0, 0, 0, 0.8);
+    font: 400 clamp(17px, 1.5vw, 21px) / 1.2 var(--titulos);
+    text-align: center;
+    text-wrap: balance;
+    transform: translateX(-50%);
 }
 
 .view-menu-btn:active,
@@ -799,7 +888,7 @@ body.halloween.light-mode {
     position: relative;
     max-width: 916px;
     margin: 0 auto 60px;
-    padding: 30px 10px 26px;
+    padding: 48px 10px 26px;
     border-block: 1px solid color-mix(in srgb, var(--texto) 18%, transparent);
     text-align: center;
 }
@@ -836,11 +925,11 @@ body.halloween.light-mode {
     font-weight: 500;
 }
 
-/* Una card de vidrio por plato. En computadora y tablet van en columnas */
+/* Cada plato va suelto sobre el fondo, sin caja. En computadora y tablet van en columnas */
 .menu-items {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 32px;
+    gap: 72px 44px;
 }
 
 /* Categoría con un solo plato: al centro */
@@ -851,42 +940,37 @@ body.halloween.light-mode {
 
 .menu-item {
     position: relative;
-    padding: 10px;
-    border-radius: 32px;
-    background: var(--hoja);
-    box-shadow: inset 0 1px 1px var(--brillo), inset 0 0 0 1px var(--linea),
-        0 18px 36px -22px var(--sombra);
+    isolation: isolate;
+    border-radius: 28px;
+    text-align: center;
     transition: transform 0.2s;
 }
 
-/* Todas las fotos son 4:3; con esa forma el plato se ve completo */
+/* Todas las fotos son 4:3, con el plato centrado y su sombra */
 .menu-item img {
+    display: block;
     width: 100%;
     aspect-ratio: 4 / 3;
-    border-radius: 23px;
-    object-fit: cover;
-}
-
-.menu-item-content {
-    display: block;
-    padding: 16px 10px 12px;
+    background: radial-gradient(closest-side, var(--resplandor), transparent);
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1);
 }
 
 button.menu-item {
     display: flex;
     flex-direction: column;
+    align-items: center;
 }
 
-button.menu-item .menu-item-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+@media (hover: hover) {
+    button.menu-item:hover img {
+        transform: translateY(-5px) rotate(-2.5deg) scale(1.035);
+    }
 }
 
 .menu-item .nombre {
-    font-size: 21px;
+    margin-top: 10px;
+    padding: 0 6px;
+    font-size: 24px;
     line-height: 1.15;
     text-wrap: balance;
 }
@@ -895,17 +979,33 @@ button.menu-item .menu-item-content {
     color: var(--acento);
 }
 
-.menu-item .price small {
-    color: var(--texto-suave);
+/* Precio: un sello redondo sobre el filo del plato, como en la portada */
+.sello {
+    position: absolute;
+    top: -24px;
+    right: 0;
+    width: 82px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: grid;
+    place-content: center;
+    color: #fff8ea;
+    background: var(--sello);
+    box-shadow: inset 0 0 0 2px #ffdf8a, inset 0 0 0 4px var(--sello), inset 0 0 0 5px #e0a940, 0 10px 20px -8px rgba(0, 0, 0, 0.75);
+    font: 800 19px/1.05 var(--textos);
+    font-variant-numeric: tabular-nums;
+    transform: rotate(7deg);
 }
 
-.menu-item-content > .price {
-    margin-top: auto;
-    padding-top: 6px;
-    font-size: 20px;
+.sello small {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
 }
 
 .resumen {
+    margin-top: 8px;
+    padding: 0 6px;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -951,32 +1051,46 @@ button.menu-item .menu-item-content {
     .menu-items,
     .menu-items:has(> .menu-item:only-child) {
         grid-template-columns: 1fr;
-        gap: 96px;
+        gap: 104px;
     }
 
     .menu-item:active {
         transform: none;
     }
 
+    /* El plato aprovecha un poco del margen de la pantalla */
+    .menu-item img {
+        width: calc(100% + 12px);
+        margin-inline: -6px;
+    }
+
     .menu-item .nombre {
-        font-size: 25px;
+        font-size: 29px;
+    }
+
+    .sello {
+        top: -27px;
+        right: 3px;
+        width: 88px;
+        font-size: 20px;
     }
 
     .description {
         margin-top: 10px;
+        padding: 0 6px;
+        font-size: 17px;
         color: var(--texto-suave);
-    }
-
-    .menu-item-content > .price {
-        margin-top: 14px;
-        padding-top: 0;
-        font-size: 22px;
     }
 
     .variants-title {
         margin-top: 16px;
         font-size: 15px;
         font-weight: 650;
+    }
+
+    .menu-item .variants {
+        padding: 0 6px;
+        text-align: left;
     }
 
     .menu-item .variants li {
@@ -993,6 +1107,10 @@ button.menu-item .menu-item-content {
 
     .hero-plato {
         order: 0;
+    }
+
+    .tapa {
+        margin-right: 0;
     }
 }
 
@@ -1157,7 +1275,7 @@ footer {
     width: 100%;
     aspect-ratio: 4 / 3;
     border-radius: 24px;
-    object-fit: cover;
+    object-fit: contain;
 }
 
 .ficha-cerrar {

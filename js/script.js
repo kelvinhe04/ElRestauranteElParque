@@ -79,9 +79,8 @@ function actualizarTemporada() {
     Object.keys(TEMPORADAS).forEach((clave) => body.classList.toggle(clave, clave === activa));
     body.classList.toggle("fiesta", !!activa);
     document.getElementById("guirnalda").innerHTML = activa ? dibujarGuirnalda(activa) : "";
-    escena.hidden = !activa;
     escena.innerHTML = activa ? `<span>${TEMPORADAS[activa].saludo[currentLang]}</span>` : "";
-    ponerParticulas(activa);
+    ponerParticulas(activa || "casa");
 
     // Fuera de temporada el switch no se muestra
     seasonToggle.hidden = !temporadaHoy;
@@ -127,17 +126,17 @@ function detalleDePrecio(item, titulo) {
 function createMenuItem(item, categoria, indice) {
     const nombre = item.name[currentLang];
     const descripcion = item.description?.[currentLang] || "";
+    const sello = precioCorto(item);
 
     // Móvil: una card por plato, con descripción, variantes y precio a la vista
     if (esMovil.matches) {
         return `
         <article class="menu-item">
             <img src="${item.image}" alt="${nombre}" loading="lazy">
-            <div class="menu-item-content">
-                <h3 class="nombre">${nombre}</h3>
-                <p class="description">${descripcion}</p>
-                ${detalleDePrecio(item, "h4")}
-            </div>
+            <h3 class="nombre">${nombre}</h3>
+            <p class="description">${descripcion}</p>
+            ${item.variants ? detalleDePrecio(item, "h4") : ""}
+            <p class="sello">${sello}</p>
         </article>`;
     }
 
@@ -145,11 +144,9 @@ function createMenuItem(item, categoria, indice) {
     return `
         <button class="menu-item" data-plato="${categoria},${indice}">
             <img src="${item.image}" alt="" loading="lazy">
-            <span class="menu-item-content">
-                <span class="nombre">${nombre}</span>
-                <span class="resumen">${descripcion.replace(/<br\s*\/?>/g, " ")}</span>
-                <span class="price">${precioCorto(item)}</span>
-            </span>
+            <span class="nombre">${nombre}</span>
+            <span class="resumen">${descripcion.replace(/<br\s*\/?>/g, " ")}</span>
+            <span class="sello">${sello}</span>
         </button>`;
 }
 
@@ -224,9 +221,9 @@ const platosDePortada = [
     "An Full Order of Fried Rice",
     "Fried Snapper with Salad",
     "Shrimp with Vegetables",
-    "Wonton Soup",
-    "Creole Shrimp with Fried Plantain",
-    "Roast/Sweet and Sour Pork with Fries",
+    "Sweet & Sour Chicken",
+    "Half Order of Chow Mein",
+    "Breaded Pork Chop with Fries",
 ]
     .map((nombre) => {
         const categoria = menuItems.findIndex((c) => c.items.some((i) => i.name.en === nombre));
@@ -247,27 +244,38 @@ function mostrarPlatoDePortada(siguiente) {
     heroPlato.innerHTML = `
         <button class="tapa" data-plato="${categoria},${indice}">
             <img src="${item.image}" alt="">
-            <span class="tapa-texto glass">
-                <span class="nombre">${item.name[currentLang]}</span>
-                <span class="price">${precioCorto(item)}</span>
-            </span>
+            <span class="tapa-precio">${precioCorto(item)}</span>
+            <span class="tapa-nombre">${item.name[currentLang]}</span>
         </button>`;
 
-    // El plato que sale se queda detrás mientras aparece el nuevo
+    // El plato que sale se va por un lado mientras entra el nuevo
     const nueva = heroPlato.querySelector("img");
     if (anterior && anterior.src !== nueva.src) {
         anterior.classList.add("sale");
         nueva.before(anterior);
         nueva.parentElement.classList.add("cambia");
     }
+    cenirLetrero();
 }
+
+// Si el nombre baja a dos líneas, el letrero se encoge hasta el ancho del texto
+function cenirLetrero() {
+    const letrero = heroPlato.querySelector(".tapa-nombre");
+    const texto = document.createRange();
+    letrero.style.width = "";
+    texto.selectNodeContents(letrero);
+    letrero.style.width = `${Math.ceil(texto.getBoundingClientRect().width) + 41}px`;
+}
+
+document.fonts.ready.then(cenirLetrero);
+addEventListener("resize", cenirLetrero);
 
 setInterval(() => {
     const seVe = scrollY < innerHeight / 2 && !document.hidden && !ficha.open;
     if (!seVe || menosMovimiento.matches || heroPlato.contains(document.activeElement)) return;
     mostrarPlatoDePortada(platoActual + 1);
     actualizarScroll();
-}, 5200);
+}, 2800);
 
 //
 //
