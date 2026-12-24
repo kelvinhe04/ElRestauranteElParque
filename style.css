@@ -704,6 +704,11 @@ body.halloween.light-mode {
 /* ==========================================================================
    Portada
    ========================================================================== */
+/* El plato de la portada entra desde el lado: que no ensanche la página */
+main {
+    overflow-x: clip;
+}
+
 .hero {
     max-width: 1280px;
     min-height: calc(100vh - clamp(150px, 15vw, 300px));
