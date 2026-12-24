@@ -54,6 +54,7 @@ const textos = {
     desde: { en: "From", es: "Desde" },
     cerrar: { en: "Close", es: "Cerrar" },
     subir: { en: "Back to top", es: "Volver arriba" },
+    credito: { en: "Design and development:", es: "Diseño y desarrollo:" },
     idioma: { en: "Change language", es: "Cambiar idioma" },
     tema: { en: "Switch light and dark", es: "Cambiar entre claro y oscuro" },
 };
@@ -167,6 +168,7 @@ function renderMenu() {
             (category, i) => `
         <section class="category-section" id="${category.key}">
             <div class="category-header">
+                <img class="category-icon" src="img/categorias/${category.key.replace(" ", "-")}.svg" alt="" width="80" height="80" loading="lazy">
                 <h2>${category.category[currentLang].toLowerCase()}</h2>
                 <p class="category-description">${category.description[currentLang]}</p>
             </div>
@@ -391,6 +393,7 @@ function actualizarTextos() {
     langToggle.setAttribute("aria-label", textos.idioma[currentLang]);
     themeToggle.setAttribute("aria-label", textos.tema[currentLang]);
     scrollToTopBtn.setAttribute("aria-label", textos.subir[currentLang]);
+    document.querySelector(".credito span").textContent = textos.credito[currentLang];
 }
 
 langToggle.addEventListener("click", () => {

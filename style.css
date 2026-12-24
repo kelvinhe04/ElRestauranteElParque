@@ -471,15 +471,16 @@ body.halloween.light-mode {
     }
 }
 
-/* Adorno en el título de cada categoría */
-.category-header::before {
+/* La temporada se asoma en la esquina del ícono de cada categoría */
+.fiesta .category-header::before {
     content: "";
     position: absolute;
-    top: -40px;
-    left: calc(50% - 38px);
-    width: 76px;
-    height: 76px;
-    background: url("img/casa/titulo.svg") center / contain no-repeat;
+    top: -42px;
+    left: calc(50% - 60px);
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    background: center / contain no-repeat;
 }
 
 .navidad .category-header::before {
@@ -898,6 +899,15 @@ main {
     text-align: center;
 }
 
+/* Cada categoría tiene su dibujo en img/categorias, con el nombre de su key */
+.category-icon {
+    position: absolute;
+    top: -44px;
+    left: calc(50% - 40px);
+    width: 80px;
+    height: 80px;
+}
+
 .category-header h2 {
     font: 400 clamp(40px, 5vw, 56px) / 1 var(--titulos);
 }
@@ -1259,6 +1269,18 @@ footer {
     text-align: center;
     font-size: 15px;
     color: var(--texto-suave);
+}
+
+.credito {
+    margin-top: 6px;
+}
+
+.credito a {
+    display: inline-block;
+    padding: 8px 2px;
+    font-weight: 650;
+    color: var(--acento);
+    text-underline-offset: 4px;
 }
 
 /* ==========================================================================
