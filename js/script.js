@@ -1,5 +1,6 @@
 import { menuItems } from "./menuData.js";
 import { TEMPORADAS, temporadaDeHoy, dibujarGuirnalda } from "./temporadas.js";
+import { ponerParticulas } from "./particulas.js";
 
 const body = document.body;
 const menuGrid = document.getElementById("menuGrid");
@@ -11,6 +12,7 @@ const seasonToggle = document.getElementById("seasonToggle");
 const scrollToTopBtn = document.getElementById("scrollToTop");
 const progressBar = document.getElementById("progressBar");
 const ficha = document.getElementById("ficha");
+const escena = document.getElementById("escena");
 
 const esMovil = matchMedia("(max-width: 759px)");
 const menosMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
@@ -58,35 +60,6 @@ const textos = {
 
 //
 //
-// Colores de fondo: cada categoría usa el color que ya tienen sus fotos
-//
-//
-const coloresCategoria = {
-    appetizers: { oscuro: "#12352f", claro: "#b4d3cc" },
-    mains: { oscuro: "#3c2517", claro: "#ead3bf" },
-    "sea foods": { oscuro: "#0e3045", claro: "#abcfe2" },
-    soups: { oscuro: "#2f350f", claro: "#dfe690" },
-    dessert: { oscuro: "#3b2713", claro: "#dcc3a2" },
-    breakfasts: { oscuro: "#222c34", claro: "#d0d9df" },
-    trays: { oscuro: "#402a11", claro: "#dfb988" },
-};
-
-const modo = () => (body.classList.contains("light-mode") ? "claro" : "oscuro");
-
-function colorDeCategoria(indice) {
-    const temporada = temporadaActiva();
-    if (temporada) return TEMPORADAS[temporada].fondo[modo()][indice % 2];
-    return (coloresCategoria[menuItems[indice].key] || coloresCategoria.mains)[modo()];
-}
-
-function colorDePortada(indice) {
-    const temporada = temporadaActiva();
-    if (temporada) return TEMPORADAS[temporada].fondo[modo()][TEMPORADAS[temporada].portada];
-    return colorDeCategoria(indice);
-}
-
-//
-//
 // Temporadas: se activan por fecha y cada quien puede apagarlas
 //
 //
@@ -106,6 +79,9 @@ function actualizarTemporada() {
     Object.keys(TEMPORADAS).forEach((clave) => body.classList.toggle(clave, clave === activa));
     body.classList.toggle("fiesta", !!activa);
     document.getElementById("guirnalda").innerHTML = activa ? dibujarGuirnalda(activa) : "";
+    escena.hidden = !activa;
+    escena.innerHTML = activa ? `<span>${TEMPORADAS[activa].saludo[currentLang]}</span>` : "";
+    ponerParticulas(activa);
 
     // Fuera de temporada el switch no se muestra
     seasonToggle.hidden = !temporadaHoy;
@@ -165,7 +141,7 @@ function createMenuItem(item, categoria, indice) {
         </article>`;
     }
 
-    // Computadora: fila resumida que abre la ficha del plato
+    // Computadora: card resumida que abre la ficha del plato
     return `
         <button class="menu-item" data-plato="${categoria},${indice}">
             <img src="${item.image}" alt="" loading="lazy">
@@ -186,7 +162,7 @@ function renderMenu() {
                 <h2>${category.category[currentLang].toLowerCase()}</h2>
                 <p class="category-description">${category.description[currentLang]}</p>
             </div>
-            <div class="menu-items ${category.items.length > 1 ? "dos-columnas" : ""}">
+            <div class="menu-items">
                 ${category.items.map((item, j) => createMenuItem(item, i, j)).join("")}
             </div>
         </section>`
@@ -215,7 +191,6 @@ function renderMenuEnElMismoLugar() {
 //
 function abrirFicha(categoria, indice) {
     const item = menuItems[categoria].items[indice];
-    ficha.style.setProperty("--fondo-ficha", colorDeCategoria(categoria));
     ficha.innerHTML = `
         <div class="ficha-hoja glass">
             <img src="${item.image}" alt="">
@@ -264,7 +239,7 @@ if (!platosDePortada.length) platosDePortada.push([0, 0]);
 let platoActual = 0;
 
 function mostrarPlatoDePortada(siguiente) {
-    const anterior = heroPlato.querySelector("img")?.src;
+    const anterior = heroPlato.querySelector("img:last-of-type");
     platoActual = siguiente % platosDePortada.length;
     const [categoria, indice] = platosDePortada[platoActual];
     const item = menuItems[categoria].items[indice];
@@ -278,10 +253,12 @@ function mostrarPlatoDePortada(siguiente) {
             </span>
         </button>`;
 
-    if (anterior && anterior !== heroPlato.querySelector("img").src) {
-        const tapa = heroPlato.querySelector(".tapa");
-        tapa.style.backgroundImage = `url("${anterior}")`;
-        tapa.classList.add("cambia");
+    // El plato que sale se queda detrás mientras aparece el nuevo
+    const nueva = heroPlato.querySelector("img");
+    if (anterior && anterior.src !== nueva.src) {
+        anterior.classList.add("sale");
+        nueva.before(anterior);
+        nueva.parentElement.classList.add("cambia");
     }
 }
 
@@ -291,90 +268,6 @@ setInterval(() => {
     mostrarPlatoDePortada(platoActual + 1);
     actualizarScroll();
 }, 5200);
-
-//
-//
-// Fondo difuminado: sale de la foto del plato o de la categoría que se ve
-//
-//
-const fondosListos = new Map();
-
-// Reduce la foto a unos pocos píxeles y los suaviza; así pesa casi nada
-function difuminar(src) {
-    if (!fondosListos.has(src)) {
-        fondosListos.set(
-            src,
-            new Promise((resolve, reject) => {
-                const img = new Image();
-                img.onerror = reject;
-                img.onload = () => {
-                    const [w, h] = [32, 24];
-                    const chico = document.createElement("canvas");
-                    chico.width = w;
-                    chico.height = h;
-                    const ctx = chico.getContext("2d", { willReadFrequently: true });
-                    ctx.imageSmoothingQuality = "high";
-                    ctx.drawImage(img, 0, 0, w, h);
-
-                    const pixeles = ctx.getImageData(0, 0, w, h);
-                    for (let vuelta = 0; vuelta < 3; vuelta++) {
-                        const previo = pixeles.data.slice();
-                        for (let y = 0; y < h; y++) {
-                            for (let x = 0; x < w; x++) {
-                                for (let canal = 0; canal < 3; canal++) {
-                                    let suma = 0;
-                                    for (let dy = -2; dy <= 2; dy++) {
-                                        for (let dx = -2; dx <= 2; dx++) {
-                                            const px = Math.min(w - 1, Math.max(0, x + dx));
-                                            const py = Math.min(h - 1, Math.max(0, y + dy));
-                                            suma += previo[(py * w + px) * 4 + canal];
-                                        }
-                                    }
-                                    pixeles.data[(y * w + x) * 4 + canal] = suma / 25;
-                                }
-                            }
-                        }
-                    }
-                    ctx.putImageData(pixeles, 0, 0);
-
-                    const grande = document.createElement("canvas");
-                    grande.width = w * 5;
-                    grande.height = h * 5;
-                    const ctxGrande = grande.getContext("2d");
-                    ctxGrande.imageSmoothingQuality = "high";
-                    ctxGrande.drawImage(chico, 0, 0, grande.width, grande.height);
-                    resolve(grande.toDataURL("image/png"));
-                };
-                img.src = src;
-            })
-        );
-    }
-    return fondosListos.get(src);
-}
-
-const capas = [...document.querySelectorAll(".ambiente i")];
-let fondoActual = null;
-
-function cambiarFondo(src, color) {
-    body.style.setProperty("--fondo", color);
-    if (src === fondoActual) return;
-    fondoActual = src;
-
-    difuminar(src)
-        .then((fondo) => {
-            if (src !== fondoActual) return; // Ya se pasó a otra categoría
-            capas.reverse();
-            const [nueva, vieja] = capas;
-            nueva.style.backgroundImage = `url("${fondo}")`;
-            nueva.style.zIndex = 1;
-            nueva.style.opacity = 1;
-            vieja.style.zIndex = 0;
-            vieja.style.opacity = 0;
-        })
-        .catch(() => {
-            // Si la foto falla queda el color de la categoría
-        });
-}
 
 //
 //
@@ -427,17 +320,10 @@ categoryFilter.addEventListener("click", (e) => {
 // Todo lo que depende del scroll
 //
 //
-let lastScrollY = window.scrollY;
-
 function actualizarScroll() {
     const secciones = [...menuGrid.querySelectorAll(".category-section")];
     const alto = document.documentElement.scrollHeight - innerHeight;
     progressBar.style.transform = `scaleX(${alto > 0 ? scrollY / alto : 0})`;
-
-    if (Math.abs(scrollY - lastScrollY) > 6) {
-        body.classList.toggle("subiendo", scrollY < lastScrollY);
-        lastScrollY = scrollY;
-    }
 
     // Categoría activa: la última que ya pasó de la mitad superior de la pantalla
     let actual = 0;
@@ -449,13 +335,6 @@ function actualizarScroll() {
     const enPortada = portada.bottom > innerHeight * 0.55;
     body.classList.toggle("en-menu", !enPortada);
     updateActiveButton(menuItems[actual].key);
-
-    if (enPortada) {
-        const [categoria, indice] = platosDePortada[platoActual];
-        cambiarFondo(menuItems[categoria].items[indice].image, colorDePortada(categoria));
-    } else {
-        cambiarFondo(menuItems[actual].items[0].image, colorDeCategoria(actual));
-    }
 }
 
 let pendiente = false;
@@ -507,6 +386,7 @@ langToggle.addEventListener("click", () => {
 
 themeToggle.addEventListener("click", () => {
     body.classList.toggle("light-mode");
+    ponerParticulas(temporadaActiva());
     actualizarScroll();
 });
 

@@ -8,42 +8,54 @@
     --textos: Figtree, system-ui, sans-serif;
 }
 
-/* Modo oscuro */
+/* Colores de la página. El fondo es un solo rojo en todas las secciones;
+   las temporadas cambian estas mismas variables más abajo */
 body {
-    --texto: #f8f5ee;
-    --texto-suave: #d3d3cb;
-    --acento: #e6bf55;
-    --sobre-acento: #22190a;
-    --vidrio: linear-gradient(165deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05)),
-        rgba(14, 20, 22, 0.5);
+    --arriba: #7d1512;
+    --abajo: #430a09;
+    --luz: rgba(255, 116, 58, 0.24);
+    --foto: #b92c21, #5f110e;
+    --tinte: rgba(42, 6, 5, 0.56);
+    --texto: #fbf4ea;
+    --texto-suave: #ecd3c8;
+    --acento: #f0c65f;
+    --sobre-acento: #35100a;
+    --foco: var(--acento);
+    --vidrio: linear-gradient(165deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05)), var(--tinte);
     --brillo: rgba(255, 255, 255, 0.42);
-    --filo: rgba(255, 255, 255, 0.13);
-    --sombra: rgba(0, 0, 0, 0.8);
-    --hoja: rgba(255, 255, 255, 0.085);
-    --linea: rgba(255, 255, 255, 0.13);
-    --velo: linear-gradient(rgba(6, 10, 12, 0.5), rgba(6, 10, 12, 0.66));
-    --cuerda: #d9d2bd;
+    --filo: rgba(255, 255, 255, 0.14);
+    --sombra: rgba(15, 0, 0, 0.8);
+    --hoja: linear-gradient(165deg, rgba(255, 240, 224, 0.15), rgba(255, 240, 224, 0.06));
+    --linea: rgba(255, 236, 214, 0.15);
+    --cuerda: #f0c65f;
     --murcielago: #a98bea;
-    --barra: linear-gradient(#e6bf55 0 76%, #fff3cf 76% 81%, #c9302f 81%);
     color-scheme: dark;
 }
 
-/* Modo claro */
+/* Modo claro: el rojo se enciende y las cards son de vidrio blanco */
 body.light-mode {
-    --texto: #14211f;
-    --texto-suave: #33423f;
-    --acento: #7a4b06;
+    --arriba: #bb241b;
+    --abajo: #991712;
+    --luz: rgba(255, 150, 80, 0.18);
+    --foto: #dc4334, #a11b15;
+    --texto-suave: #fff0e7;
+    --acento: #ffd873;
+    --cuerda: #ffd873;
+    --murcielago: #2c1547;
+}
+
+.light-mode :is(.glass, .menu-item) {
+    --texto: #2b0e0a;
+    --texto-suave: #5a2f27;
+    --acento: #a2161a;
     --sobre-acento: #fff;
-    --vidrio: linear-gradient(165deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.44));
-    --brillo: rgba(255, 255, 255, 0.95);
-    --filo: rgba(255, 255, 255, 0.5);
-    --sombra: rgba(20, 40, 40, 0.5);
-    --hoja: rgba(255, 255, 255, 0.52);
-    --linea: rgba(20, 30, 30, 0.14);
-    --velo: linear-gradient(rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.6));
-    --cuerda: #23483a;
-    --murcielago: #33204f;
-    color-scheme: light;
+    --vidrio: linear-gradient(165deg, rgba(255, 253, 247, 0.92), rgba(255, 238, 222, 0.7));
+    --brillo: #fff;
+    --filo: rgba(255, 255, 255, 0.55);
+    --sombra: rgba(70, 8, 4, 0.7);
+    --hoja: linear-gradient(165deg, rgba(255, 253, 247, 0.95), rgba(255, 243, 228, 0.84));
+    --linea: rgba(255, 255, 255, 0.6);
+    color: var(--texto);
 }
 
 /* ==========================================================================
@@ -66,8 +78,7 @@ body {
     min-height: 100vh;
     font: 16px/1.5 var(--textos);
     color: var(--texto);
-    background: var(--fondo, #3c2517);
-    transition: background-color 0.7s;
+    background: var(--arriba);
 }
 
 button {
@@ -90,7 +101,7 @@ img {
 }
 
 :focus-visible {
-    outline: 3px solid var(--acento);
+    outline: 3px solid var(--foco);
     outline-offset: 3px;
 }
 
@@ -122,29 +133,19 @@ img {
         cursor: image-set(url("img/cursor/palillos-wanton.png") 1x, url("img/cursor/palillos-wanton-2x.png") 2x) 3 3, pointer;
     }
 
-    /* La barra es un palillo; en temporada cambia de colores (--barra) */
+    /* La barra es una caña de bambú: los tramos se repiten enteros según el largo */
     ::-webkit-scrollbar {
         width: 16px;
     }
 
     ::-webkit-scrollbar-thumb {
-        min-height: 96px;
-        border: 4px solid transparent;
-        border-radius: 8px;
-        background: var(--barra) padding-box;
+        min-height: 128px;
+        background: url("img/barra/bambu-punta.svg") bottom / 100% 4px no-repeat, url("img/barra/bambu.svg") top / 100% 42px no-repeat round;
     }
 
-    ::-webkit-scrollbar-thumb:hover,
-    ::-webkit-scrollbar-thumb:active {
-        border-width: 3px;
-    }
-
+    /* Detrás de la caña sigue el mismo fondo de la página */
     body::-webkit-scrollbar-track {
-        background: color-mix(in srgb, var(--fondo, #3c2517) 78%, #000);
-    }
-
-    .light-mode::-webkit-scrollbar-track {
-        background: color-mix(in srgb, var(--fondo, #3c2517) 88%, #000);
+        background: linear-gradient(var(--arriba), var(--abajo));
     }
 
     .ficha-hoja::-webkit-scrollbar-track {
@@ -154,7 +155,7 @@ img {
     /* Firefox no deja dibujarla: solo cambia el color */
     @supports not selector(::-webkit-scrollbar) {
         html {
-            scrollbar-color: #e6bf55 transparent;
+            scrollbar-color: #8fb84e transparent;
         }
     }
 }
@@ -181,79 +182,336 @@ img {
 }
 
 /* ==========================================================================
-   Fondo que cambia con la categoría
+   Fondo de la página: rojo con una celosía dorada que se apaga hacia el centro
    ========================================================================== */
 .ambiente {
     position: fixed;
     inset: 0;
     z-index: -1;
     overflow: hidden;
+    background: radial-gradient(60vmax 52vmax at 36% 26%, var(--luz), transparent),
+        linear-gradient(var(--arriba), var(--abajo));
 }
 
-.ambiente i {
-    position: absolute;
-    inset: -6%;
-    background-size: cover;
-    background-position: center;
-    opacity: 0;
-    filter: saturate(2.4);
-    transition: opacity 1.4s;
-}
-
-.light-mode .ambiente i {
-    filter: none;
-}
-
-.ambiente::after {
+.ambiente::before {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: 2;
-    background: var(--velo);
+    background: url("img/celosia.svg") center top / 104px;
+    opacity: 0.2;
+    -webkit-mask-image: linear-gradient(90deg, #000, transparent 38%, transparent 62%, #000);
+    mask-image: linear-gradient(90deg, #000, transparent 38%, transparent 62%, #000);
+}
+
+/* Los platos están recortados: este es el color que llevan detrás */
+.menu-item img,
+.tapa img,
+.ficha-hoja > img {
+    background: radial-gradient(74% 92% at 50% 42%, var(--foto));
 }
 
 /* ==========================================================================
    Temporadas
    ========================================================================== */
-/* Bastón de caramelo */
-.navidad {
-    --barra: repeating-linear-gradient(-45deg, #fff 0 7px, #d3222a 7px 14px);
+/* Colores: siguen siendo uno solo para toda la página */
+body.navidad {
+    --arriba: #851019;
+    --abajo: #42070d;
+    --foto: #23805a, #0b3b28;
 }
 
-.patrias {
+body.navidad.light-mode {
+    --arriba: #be1e2a;
+    --abajo: #97121c;
+    --foto: #2f9a6b, #125a3b;
+}
+
+body.patrias {
+    --arriba: #17489f;
+    --abajo: #081b45;
+    --luz: rgba(122, 178, 255, 0.3);
+    --foto: #cc2a3b, #6f0e19;
+    --tinte: rgba(5, 16, 46, 0.5);
+    --texto-suave: #e3ecfc;
+    --acento: #fff;
+    --sobre-acento: #123a80;
     --cuerda: #fff;
-    --barra: linear-gradient(#d3222a 0 33.3%, #fff 33.3% 66.6%, #2459b8 66.6%);
 }
 
-.patrias.light-mode {
-    --cuerda: #1c3d78;
+body.patrias.light-mode {
+    --arriba: #1f58b6;
+    --abajo: #133d86;
+    --luz: rgba(140, 190, 255, 0.2);
+    --texto-suave: #f0f5ff;
+    --foto: #e0394a, #a31422;
 }
 
-/* Dulce de maíz */
-.halloween {
+body.halloween {
+    --arriba: #43207a;
+    --abajo: #170b2a;
+    --luz: rgba(255, 140, 40, 0.2);
+    --foto: #e57d1c, #7c2f07;
+    --tinte: rgba(16, 5, 34, 0.5);
+    --texto-suave: #e0d3f3;
+    --acento: #ffb056;
+    --sobre-acento: #2a1206;
     --cuerda: #b9a7d8;
-    --barra: linear-gradient(#fff4dc 0 26%, #ff8a1f 26% 68%, #ffcb3d 68%);
 }
 
-.halloween.light-mode {
-    --cuerda: #3b2a18;
+body.halloween.light-mode {
+    --arriba: #6b3cad;
+    --abajo: #452380;
+    --luz: rgba(255, 150, 60, 0.2);
+    --texto-suave: #f5eefe;
+    --foto: #f79b36, #c4560b;
+    --cuerda: #e2d4fb;
 }
 
-.fiesta .ambiente::after {
-    background: linear-gradient(
-            100deg,
-            color-mix(in srgb, var(--fondo) 88%, transparent),
-            color-mix(in srgb, var(--fondo) 52%, transparent)
-        ),
-        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3));
+.patrias.light-mode :is(.glass, .menu-item) {
+    --texto: #0c1c3d;
+    --texto-suave: #34456b;
+    --acento: #b8141f;
+    --vidrio: linear-gradient(165deg, rgba(255, 255, 255, 0.93), rgba(230, 239, 255, 0.72));
+    --hoja: linear-gradient(165deg, rgba(255, 255, 255, 0.94), rgba(232, 241, 255, 0.85));
+    --sombra: rgba(4, 18, 58, 0.7);
 }
 
-.fiesta.light-mode .ambiente::after {
-    background: linear-gradient(
-        100deg,
-        color-mix(in srgb, var(--fondo) 86%, transparent),
-        color-mix(in srgb, var(--fondo) 40%, transparent)
-    );
+.halloween.light-mode :is(.glass, .menu-item) {
+    --texto: #211038;
+    --texto-suave: #4d3a68;
+    --acento: #8a3c00;
+    --vidrio: linear-gradient(165deg, rgba(255, 253, 255, 0.92), rgba(240, 228, 255, 0.72));
+    --hoja: linear-gradient(165deg, rgba(255, 253, 255, 0.93), rgba(242, 233, 255, 0.85));
+    --sombra: rgba(24, 6, 58, 0.7);
+}
+
+.fiesta .ambiente::before {
+    display: none;
+}
+
+/* Nieve, confeti o murciélagos (particulas.js) */
+#particulas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Trineo o bruja que cruza el cielo cada tanto */
+.vuelo {
+    display: none;
+    position: absolute;
+    top: 122px;
+    left: 0;
+    width: clamp(190px, 25vw, 380px);
+    aspect-ratio: 420 / 110;
+    background: center / contain no-repeat;
+    transform: translate3d(-110%, 0, 0);
+    animation: cruza 30s linear 2s infinite;
+}
+
+.navidad .vuelo,
+.halloween .vuelo {
+    display: block;
+}
+
+.navidad .vuelo {
+    background-image: url("img/temporadas/navidad-vuelo.svg");
+}
+
+.halloween .vuelo {
+    width: clamp(120px, 15vw, 220px);
+    aspect-ratio: 230 / 124;
+    background-image: url("img/temporadas/halloween-vuelo.svg");
+}
+
+@media (min-width: 900px) {
+    .vuelo {
+        top: 60vh;
+    }
+}
+
+@keyframes cruza {
+    10% {
+        transform: translate3d(22vw, 26px, 0) rotate(-3deg);
+    }
+    20% {
+        transform: translate3d(56vw, -14px, 0) rotate(2deg);
+    }
+    32%,
+    100% {
+        transform: translate3d(108vw, -40px, 0) rotate(-5deg);
+    }
+}
+
+/* Paisaje debajo de la portada; el saludo va debajo del dibujo para que se lea */
+.escena {
+    height: clamp(200px, 22.5vw, 440px);
+    margin: clamp(-150px, -8vw, -44px) 0 clamp(64px, 6.4vw, 120px);
+    padding: 0 var(--margen);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: center bottom / cover no-repeat;
+    color: var(--acento);
+    font: 400 clamp(26px, 3vw, 50px) / 1.1 var(--titulos);
+    text-align: center;
+}
+
+.escena span {
+    transform: translateY(calc(100% + clamp(14px, 1.5vw, 26px)));
+}
+
+.navidad .escena {
+    background-image: url("img/temporadas/navidad-escena.svg");
+}
+
+.patrias .escena {
+    background-image: url("img/temporadas/patrias-escena.svg");
+}
+
+.halloween .escena {
+    background-image: url("img/temporadas/halloween-escena.svg");
+}
+
+.patrias:not(.light-mode) [aria-checked="true"] .interruptor::after {
+    background: #1c50a3;
+}
+
+/* Gorro sobre la foto de la portada */
+.fiesta .hero-plato::before {
+    content: "";
+    position: absolute;
+    top: clamp(-74px, -5vw, -36px);
+    left: clamp(-44px, -2.6vw, -10px);
+    z-index: 2;
+    width: clamp(92px, 11vw, 158px);
+    aspect-ratio: 170 / 140;
+    background: center / contain no-repeat;
+    pointer-events: none;
+    transform: rotate(-20deg);
+    transform-origin: 50% 90%;
+    animation: gorro 5s ease-in-out infinite;
+}
+
+.navidad .hero-plato::before {
+    background-image: url("img/temporadas/navidad-gorro.svg");
+}
+
+.patrias .hero-plato::before {
+    background-image: url("img/temporadas/patrias-gorro.svg");
+}
+
+.halloween .hero-plato::before {
+    background-image: url("img/temporadas/halloween-gorro.svg");
+}
+
+@keyframes gorro {
+    50% {
+        transform: rotate(-15deg);
+    }
+}
+
+/* Adorno en el título de cada categoría */
+.fiesta .category-header::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    left: calc(50% - 38px);
+    width: 76px;
+    height: 76px;
+    background: center / contain no-repeat;
+}
+
+.fiesta .category-header {
+    padding-top: 48px;
+}
+
+.navidad .category-header::before {
+    background-image: url("img/temporadas/navidad-titulo.svg");
+}
+
+.patrias .category-header::before {
+    background-image: url("img/temporadas/patrias-titulo.svg");
+}
+
+.halloween .category-header::before {
+    background-image: url("img/temporadas/halloween-titulo.svg");
+}
+
+/* Las cards también se visten */
+.fiesta .menu-item::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.navidad .menu-item::before {
+    top: -13px;
+    left: 2px;
+    right: 2px;
+    height: 44px;
+    background: url("img/temporadas/navidad-card.svg") center / 100% 100% no-repeat;
+}
+
+.navidad .menu-item:nth-child(even)::before {
+    transform: scaleX(-1);
+}
+
+.patrias .menu-item::before {
+    top: -3px;
+    left: 8px;
+    right: 8px;
+    height: 54px;
+    background: url("img/temporadas/patrias-card.svg") center / 100% 100% no-repeat;
+}
+
+.halloween .menu-item::before {
+    top: 0;
+    right: 0;
+    width: 132px;
+    height: 132px;
+    border-radius: 0 32px 0 0;
+    background: url("img/temporadas/halloween-card.svg") center / contain no-repeat;
+    -webkit-mask-image: radial-gradient(circle at 100% 0, #000 70%, transparent);
+    mask-image: radial-gradient(circle at 100% 0, #000 70%, transparent);
+}
+
+.halloween .menu-item:nth-child(even)::before {
+    right: auto;
+    left: 0;
+    transform: scaleX(-1);
+}
+
+/* Una araña cuelga de una de cada tres */
+.halloween .menu-item:nth-child(3n + 1)::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    right: 34px;
+    z-index: 1;
+    width: 30px;
+    height: 106px;
+    background: url("img/temporadas/halloween-arana.svg") center / contain no-repeat;
+    pointer-events: none;
+    transform-origin: 50% 0;
+    animation: cuelga 4s ease-in-out infinite;
+}
+
+.halloween .menu-item:nth-child(6n + 4)::after {
+    right: auto;
+    left: 34px;
+}
+
+@keyframes cuelga {
+    0%,
+    100% {
+        transform: rotate(-7deg);
+    }
+    50% {
+        transform: rotate(7deg) scaleY(1.12);
+    }
 }
 
 /* La guirnalda es más ancha que la pantalla: aquí se recorta lo que sobra */
@@ -263,6 +521,7 @@ img {
     left: 0;
     right: 0;
     z-index: 20;
+    height: 90px;
     display: flex;
     justify-content: center;
     overflow: hidden;
@@ -335,10 +594,6 @@ img {
 
 [aria-checked="true"] .interruptor::after {
     transform: translateX(18px);
-}
-
-.patrias:not(.light-mode) [aria-checked="true"] .interruptor::after {
-    background: #1c50a3;
 }
 
 /* ==========================================================================
@@ -422,7 +677,9 @@ img {
 }
 
 .fiesta .hero {
+    min-height: calc(100svh - clamp(150px, 15vw, 300px));
     padding-top: 164px;
+    padding-bottom: clamp(56px, 7vw, 130px);
 }
 
 /* Encima de la sombra de la foto */
@@ -472,6 +729,7 @@ img {
 }
 
 .hero-plato {
+    position: relative;
     order: -1;
 }
 
@@ -481,8 +739,6 @@ img {
     width: 100%;
     border-radius: 34px;
     overflow: hidden;
-    background-size: cover;
-    background-position: center;
     box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.75);
     transition: transform 0.2s;
 }
@@ -493,7 +749,13 @@ img {
     object-fit: cover;
 }
 
-.tapa.cambia img {
+.tapa .sale {
+    position: absolute;
+    inset: 0;
+}
+
+.tapa.cambia img:not(.sale) {
+    position: relative;
     animation: aparece 0.9s;
 }
 
@@ -528,15 +790,22 @@ img {
 .category-section {
     max-width: 1280px;
     margin: auto;
-    padding: clamp(48px, 7vw, 88px) var(--margen) 10px;
+    padding: 100px var(--margen);
+    scroll-margin-top: -70px;
 }
 
+/* Título centrado entre dos líneas */
 .category-header {
-    margin-bottom: 20px;
+    position: relative;
+    max-width: 916px;
+    margin: 0 auto 60px;
+    padding: 30px 10px 26px;
+    border-block: 1px solid color-mix(in srgb, var(--texto) 18%, transparent);
+    text-align: center;
 }
 
 .category-header h2 {
-    font: 400 clamp(40px, 6vw, 64px) / 1 var(--titulos);
+    font: 400 clamp(40px, 5vw, 56px) / 1 var(--titulos);
 }
 
 .category-header h2::first-letter {
@@ -544,9 +813,10 @@ img {
 }
 
 .category-description {
-    margin-top: 10px;
+    margin: 12px auto 0;
     max-width: 60ch;
     color: var(--texto-suave);
+    text-wrap: balance;
 }
 
 .nombre {
@@ -566,76 +836,82 @@ img {
     font-weight: 500;
 }
 
-/* Computadora y tablet: lista dentro de una hoja de vidrio */
+/* Una card de vidrio por plato. En computadora y tablet van en columnas */
 .menu-items {
     display: grid;
-    column-gap: 28px;
-    padding: 6px 12px;
-    border-radius: 30px;
-    background: var(--hoja);
-    box-shadow: inset 0 1px 1px var(--filo), inset 0 0 0 1px var(--linea);
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 32px;
+}
+
+/* Categoría con un solo plato: al centro */
+.menu-items:has(> .menu-item:only-child) {
+    grid-template-columns: minmax(0, 368px);
+    justify-content: center;
 }
 
 .menu-item {
-    --foto: 124px;
     position: relative;
-    display: grid;
-    grid-template-columns: var(--foto) 1fr;
-    align-items: center;
-    gap: 18px;
-    padding: 10px 0;
+    padding: 10px;
+    border-radius: 32px;
+    background: var(--hoja);
+    box-shadow: inset 0 1px 1px var(--brillo), inset 0 0 0 1px var(--linea),
+        0 18px 36px -22px var(--sombra);
     transition: transform 0.2s;
-}
-
-.menu-item::after {
-    content: "";
-    position: absolute;
-    left: calc(var(--foto) + 18px);
-    right: 0;
-    bottom: 0;
-    height: 1px;
-    background: var(--linea);
-}
-
-.menu-item:last-child::after {
-    display: none;
 }
 
 /* Todas las fotos son 4:3; con esa forma el plato se ve completo */
 .menu-item img {
-    width: var(--foto);
+    width: 100%;
     aspect-ratio: 4 / 3;
-    border-radius: 20px;
+    border-radius: 23px;
     object-fit: cover;
 }
 
 .menu-item-content {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 3px 12px;
-    align-items: baseline;
+    display: block;
+    padding: 16px 10px 12px;
+}
+
+button.menu-item {
+    display: flex;
+    flex-direction: column;
+}
+
+button.menu-item .menu-item-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.menu-item .nombre {
+    font-size: 21px;
+    line-height: 1.15;
+    text-wrap: balance;
 }
 
 .menu-item .price {
-    grid-area: 1 / 2;
-    text-align: right;
     color: var(--acento);
 }
 
 .menu-item .price small {
-    display: block;
-    line-height: 1;
     color: var(--texto-suave);
 }
 
+.menu-item-content > .price {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 20px;
+}
+
 .resumen {
-    grid-column: 1 / -1;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     overflow: hidden;
-    font-size: 14.5px;
-    line-height: 1.4;
+    font-size: 15px;
+    line-height: 1.45;
     color: var(--texto-suave);
 }
 
@@ -659,44 +935,31 @@ img {
 
 /* Móvil: una card por plato, con todo a la vista */
 @media (max-width: 759px) {
-    .menu-items {
-        gap: 22px;
-        padding: 0;
-        border-radius: 0;
-        background: none;
-        box-shadow: none;
+    .ambiente::before {
+        opacity: 0.11;
     }
 
-    .menu-item {
-        display: block;
-        padding: 10px;
-        border-radius: 32px;
-        background: var(--hoja);
-        box-shadow: inset 0 1px 1px var(--filo), inset 0 0 0 1px var(--linea);
+    .category-section {
+        padding-block: 60px 40px;
+        scroll-margin-top: -30px;
     }
 
-    .menu-item::after {
-        display: none;
+    .category-header {
+        margin-bottom: 44px;
+    }
+
+    .menu-items,
+    .menu-items:has(> .menu-item:only-child) {
+        grid-template-columns: 1fr;
+        gap: 96px;
     }
 
     .menu-item:active {
         transform: none;
     }
 
-    .menu-item img {
-        width: 100%;
-        border-radius: 23px;
-    }
-
-    .menu-item-content {
-        display: block;
-        padding: 16px 10px 12px;
-    }
-
     .menu-item .nombre {
         font-size: 25px;
-        line-height: 1.15;
-        text-wrap: balance;
     }
 
     .description {
@@ -706,8 +969,8 @@ img {
 
     .menu-item-content > .price {
         margin-top: 14px;
+        padding-top: 0;
         font-size: 22px;
-        text-align: left;
     }
 
     .variants-title {
@@ -731,20 +994,6 @@ img {
     .hero-plato {
         order: 0;
     }
-
-    .menu-items {
-        padding: 10px 20px;
-    }
-
-    .menu-items.dos-columnas {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-@media (min-width: 1100px) {
-    .menu-item {
-        --foto: 148px;
-    }
 }
 
 /* ==========================================================================
@@ -753,11 +1002,12 @@ img {
 .category-filter-bar {
     position: fixed;
     bottom: calc(14px + env(safe-area-inset-bottom));
-    left: 50%;
-    translate: -50% 0;
+    left: 12px;
+    right: 84px;
+    margin-inline: auto;
     z-index: 110;
-    width: max-content;
-    max-width: calc(100vw - 24px);
+    width: fit-content;
+    max-width: calc(100% - 96px);
     padding: 7px;
     border-radius: 32px;
     visibility: hidden;
@@ -810,33 +1060,37 @@ img {
 }
 
 .filter-btn:focus-visible {
+    outline-color: var(--texto);
     outline-offset: -3px;
 }
 
-/* Solo aparece al ir hacia arriba, para no tapar los precios */
+/* Va al lado de la barra, así no tapa los platos ni los precios */
 .scroll-to-top {
     position: fixed;
-    right: 14px;
-    bottom: calc(92px + env(safe-area-inset-bottom));
-    z-index: 109;
-    width: 50px;
-    height: 50px;
-    border-radius: 25px;
-    opacity: 0;
+    right: 12px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    z-index: 110;
+    width: 64px;
+    height: 64px;
+    border-radius: 32px;
     visibility: hidden;
-    transition: opacity 0.3s, visibility 0s 0.3s;
+    transform: translateY(140px);
+    transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1), visibility 0s 0.45s;
 }
 
-.en-menu.subiendo .scroll-to-top {
-    opacity: 1;
+.en-menu .scroll-to-top {
     visibility: visible;
+    transform: none;
     transition-delay: 0s;
 }
 
 @media (min-width: 1040px) {
+    .category-filter-bar {
+        left: 84px;
+    }
+
     .scroll-to-top {
         right: 24px;
-        bottom: 21px;
     }
 }
 
@@ -875,7 +1129,7 @@ footer {
 
 .ficha-hoja {
     --vidrio: linear-gradient(165deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03)),
-        color-mix(in srgb, var(--fondo-ficha) 82%, transparent);
+        color-mix(in srgb, color-mix(in srgb, var(--arriba) 60%, var(--abajo)) 84%, transparent);
     position: relative;
     width: 100%;
     max-width: 560px;
