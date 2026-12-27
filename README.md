@@ -1,53 +1,80 @@
-# El Restaurante El Parque 🍽️
+# El Restaurante El Parque 🍜
 
-<div>
-  <img src="./img/github-preview/preview-1-dark.jpg" alt="Preview 1 dark" width="200" style="display:inline-block; margin-right:100px;" />
-  <img src="./img/github-preview/preview-2-dark.jpg" alt="Preview 2 dark" width="200" style="display:inline-block;" />
-  <img src="./img/github-preview/preview-1-light.jpg" alt="Preview 1 light" width="200" style="display:inline-block; margin-right:100px;" />
-  <img src="./img/github-preview/preview-2-light.jpg" alt="Preview 2 light" width="200" style="display:inline-block;" />
-</div>
+Website and menu for **El Restaurante El Parque**, a restaurant in Panama that serves **Chinese** and **Creole** food.
 
-A modern and responsive website for **El Restaurante El Parque**, a restaurant offering a rich mix of **Chinese** and **Creole** cuisine.
+**[See it live: elrestauranteelparque.netlify.app](https://elrestauranteelparque.netlify.app/)**
 
----
+[![Home page with a fried snapper on a round Chinese frame, next to a pagoda, bamboo and cherry trees](./img/github-preview/home.webp)](https://elrestauranteelparque.netlify.app/)
 
-## 📍 About the Project
+## What it does
 
-This website was created to:
-- Present the menu and prices for various food categories.
-- Promote the unique atmosphere of the restaurant.
-- Offer a seamless browsing experience on any device (mobile, tablet, desktop).
-- **Includes Dark Mode and Light Mode** support for user preference and better accessibility.
+- **Full menu:** 99 dishes in 7 categories, each with its photo, description, price and variants.
+- **English and Spanish,** with one button to switch.
+- **Dark and light mode.**
+- **Seasonal themes** that turn on by themselves for Halloween, Panama's independence month and Christmas. Visitors can turn them off.
+- **Made for phones first:** one card per dish, with the category bar always within reach.
+- **Small details:** chopsticks as the cursor, a bamboo scroll bar, falling petals and liquid-glass buttons. Animations stop for people who ask their device for less motion.
 
----
+## Screenshots
 
-## 🛠 Technologies Used
+### Desktop
 
-- **HTML5** and **CSS3** for structure and styling
-- **JavaScript** for interactivity and menu functionality
-- Responsive design using **CSS media queries**
-- Dark Mode / Light Mode toggle implemented with CSS variables and JavaScript
+| Menu | Dish details |
+| --- | --- |
+| ![Appetizers section with fried wonton, spring rolls and stuffed wonton](./img/github-preview/menu.webp) | ![Spring rolls with their description and the price of each variant](./img/github-preview/dish.webp) |
 
----
+| Light mode, in Spanish |
+| --- |
+| ![Home page in light mode and in Spanish](./img/github-preview/light.webp) |
 
-## 📱 Mobile Friendly
+### Phone
 
-The website adapts to any screen size for an optimal experience across smartphones, tablets, and desktops.
+| Home | Dish card | Light mode, in Spanish |
+| --- | --- | --- |
+| ![Home page on a phone](./img/github-preview/phone-home.webp) | ![Spring rolls card on a phone](./img/github-preview/phone-menu.webp) | ![Fried wonton card in light mode and in Spanish](./img/github-preview/phone-light.webp) |
 
----
+### Seasonal themes
 
-## ⚙️ How to Run Locally
+| Halloween | Independence month | Christmas |
+| --- | --- | --- |
+| ![Purple theme with a full moon, bats and a witch](./img/github-preview/halloween.webp) | ![Blue theme with Panama flags and the city skyline](./img/github-preview/independence.webp) | ![Christmas theme with snow, string lights and a sleigh](./img/github-preview/christmas.webp) |
+| October 15 to 31 | All of November | December 1 to January 6 |
 
-1. Clone the repository:
+To see one out of season, add `?temporada=halloween`, `?temporada=patrias` or `?temporada=navidad` to the address.
+
+## Built with
+
+- **HTML, CSS and JavaScript** (ES modules), with no framework and no build step
+- **Canvas** for the petals, snow, confetti and bats
+- **Firebase** for the visit counter
+- **Netlify** for hosting; every push to `main` goes live
+
+## Run it on your computer
+
+1. Clone the repository and enter the folder:
+
    ```bash
    git clone https://github.com/kelvinhe04/ElRestauranteElParque.git
-
-
-2. Navigate to the project folder:
-   ```bash
    cd ElRestauranteElParque
+   ```
 
-3. Open `<index.html>` in your browser.
+2. Start a local server. Opening `index.html` directly does not work, because browsers block JavaScript modules in local files.
 
+   ```bash
+   python -m http.server 8000
+   ```
 
+3. Open <http://localhost:8000>.
 
+## Where things are
+
+| To change | Edit |
+| --- | --- |
+| Dishes, prices and descriptions | `js/menuData.js` |
+| Season dates and decorations | `js/temporadas.js` |
+| Colors, fonts and layout | `style.css` |
+| Dish photos | `img/menu-items/` |
+
+## Author
+
+Designed and developed by [Kelvin He](https://kelvin-he.netlify.app/).
