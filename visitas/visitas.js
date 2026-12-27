@@ -7,7 +7,7 @@ import {
     signOut,
 } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
 import { conectar, fechaDeHoy } from "/js/firebase.js";
-import { temporadaDeHoy, dibujarGuirnalda } from "/js/temporadas.js";
+import { TEMPORADAS, temporadaDeHoy, dibujarGuirnalda } from "/js/temporadas.js";
 import { ponerParticulas } from "/js/particulas.js";
 
 const { db, auth } = conectar("visitas");
@@ -15,27 +15,53 @@ const $ = (id) => document.getElementById(id);
 const formato = (n) => n.toLocaleString("en-US");
 const plural = (n) => `${formato(n)} ${n === 1 ? "visita" : "visitas"}`;
 
-let verTodos = false;
+let mesVisto = null;
 let dejarDeLeer = null;
 let diasDibujados = [];
 
 //
 //
-// Temporada: la misma del menú, y apagada si ahí se apagó
+// Temporada: la misma del menú. El botón vale para las dos páginas en este navegador
 //
 //
-let temporada = temporadaDeHoy();
+const temporadaHoy = temporadaDeHoy();
+const botonesTemporada = document.querySelectorAll(".season-toggle");
+let temporadaEncendida = true;
 try {
-    if (localStorage.getItem("temporada") === "no") temporada = null;
+    temporadaEncendida = localStorage.getItem("temporada") !== "no";
 } catch {
     // Navegación privada: se queda encendida
 }
 
-if (temporada) {
-    document.body.classList.add("fiesta", temporada);
-    $("guirnalda").innerHTML = dibujarGuirnalda(temporada);
+function actualizarTemporada() {
+    const activa = temporadaEncendida ? temporadaHoy : null;
+    if (temporadaHoy) document.body.classList.toggle(temporadaHoy, !!activa);
+    document.body.classList.toggle("fiesta", !!activa);
+    $("guirnalda").innerHTML = activa ? dibujarGuirnalda(activa) : "";
+    ponerParticulas(activa || "casa");
+    botonesTemporada.forEach((boton) => boton.setAttribute("aria-checked", String(temporadaEncendida)));
 }
-ponerParticulas(temporada || "casa");
+
+// Fuera de temporada el botón no se muestra
+if (temporadaHoy) {
+    const { nombre, icono } = TEMPORADAS[temporadaHoy];
+    botonesTemporada.forEach((boton) => {
+        boton.hidden = false;
+        boton.setAttribute("aria-label", nombre.es);
+        boton.querySelector(".season-icon").innerHTML = icono;
+        boton.querySelector(".season-name").textContent = nombre.es;
+        boton.addEventListener("click", () => {
+            temporadaEncendida = !temporadaEncendida;
+            try {
+                localStorage.setItem("temporada", temporadaEncendida ? "si" : "no");
+            } catch {
+                // Navegación privada: dura solo esta visita
+            }
+            actualizarTemporada();
+        });
+    });
+}
+actualizarTemporada();
 
 //
 //
@@ -50,16 +76,18 @@ function restarDias(clave, dias) {
     return fecha.toISOString().slice(0, 10);
 }
 
-function fechaLarga(clave) {
-    const texto = aFecha(clave).toLocaleDateString("es", {
-        timeZone: "UTC",
+function enTexto(clave, partes) {
+    const texto = aFecha(clave).toLocaleDateString("es", { timeZone: "UTC", ...partes });
+    return texto[0].toUpperCase() + texto.slice(1);
+}
+
+const fechaLarga = (clave) =>
+    enTexto(clave, {
         weekday: "long",
         day: "numeric",
         month: "long",
         ...(clave.slice(0, 4) !== fechaDeHoy().slice(0, 4) && { year: "numeric" }),
     });
-    return texto[0].toUpperCase() + texto.slice(1);
-}
 
 const fechaCorta = (clave) =>
     aFecha(clave).toLocaleDateString("es", { timeZone: "UTC", day: "numeric", month: "short" });
@@ -88,7 +116,8 @@ function mostrarDatos(visitas) {
         .join("");
 
     dibujarGrafica(dias);
-    dibujarLista(visitas);
+    dibujarMejores(visitas);
+    dibujarCalendario(visitas);
 }
 
 function dibujarGrafica(dias) {
@@ -142,17 +171,71 @@ $("barras").addEventListener("focusin", mostrarGlobo);
 $("barras").addEventListener("pointerleave", ocultarGlobo);
 $("barras").addEventListener("focusout", ocultarGlobo);
 
-function dibujarLista(visitas) {
-    const claves = Object.keys(visitas).sort().reverse();
-    $("lista").innerHTML = claves
-        .slice(0, verTodos ? undefined : 30)
-        .map((clave) => `<li><span>${fechaLarga(clave)}</span><b>${formato(visitas[clave])}</b></li>`)
+// Si dos días empatan, va primero el más reciente
+function dibujarMejores(visitas) {
+    $("mejores").innerHTML = Object.entries(visitas)
+        .filter(([, n]) => n > 0)
+        .sort(([claveA, a], [claveB, b]) => b - a || claveB.localeCompare(claveA))
+        .slice(0, 5)
+        .map(([clave, n]) => {
+            const fecha = enTexto(clave, { day: "numeric", month: "long", year: "numeric" });
+            const diaSemana = enTexto(clave, { weekday: "long" });
+            return `<li><span>${fecha}<small>${diaSemana}</small></span><b>${formato(n)}</b></li>`;
+        })
         .join("");
-    $("mas").hidden = verTodos || claves.length <= 30;
-    $("mas").onclick = () => {
-        verTodos = true;
-        dibujarLista(visitas);
+}
+
+// Un mes a la vez, con una semana en cada fila
+function dibujarCalendario(visitas) {
+    const hoy = fechaDeHoy();
+    const primerDia = [hoy, ...Object.keys(visitas)].sort()[0];
+
+    // Del mes actual hacia atrás, hasta el primero que tiene visitas
+    const meses = [];
+    for (let m = hoy.slice(0, 7); m >= primerDia.slice(0, 7); m = restarDias(m + "-01", 1).slice(0, 7)) {
+        meses.push(m);
+    }
+    const i = Math.max(0, meses.indexOf(mesVisto));
+    const mes = meses[i];
+    const cambiarMes = (otro) => {
+        mesVisto = otro;
+        dibujarCalendario(visitas);
     };
+
+    $("mes").innerHTML = meses
+        .map((m) => `<option value="${m}">${enTexto(m + "-01", { month: "long" })} ${m.slice(0, 4)}</option>`)
+        .join("");
+    $("mes").value = mes;
+    $("mes").onchange = () => cambiarMes($("mes").value);
+    $("mesAntes").disabled = i === meses.length - 1;
+    $("mesAntes").onclick = () => cambiarMes(meses[i + 1]);
+    $("mesDespues").disabled = i === 0;
+    $("mesDespues").onclick = () => cambiarMes(meses[i - 1]);
+
+    const cuantos = new Date(Date.UTC(+mes.slice(0, 4), +mes.slice(5), 0)).getUTCDate();
+    const dias = Array.from({ length: cuantos }, (_, d) => {
+        const clave = `${mes}-${String(d + 1).padStart(2, "0")}`;
+        return { clave, n: visitas[clave] || 0 };
+    });
+    const mayor = Math.max(...dias.map((dia) => dia.n), 1);
+    const total = dias.reduce((suma, dia) => suma + dia.n, 0);
+    $("totalMes").textContent = `${plural(total)} en el mes. En cada cuadro, arriba va el día y abajo sus visitas.`;
+
+    const celdas = Array(aFecha(mes + "-01").getUTCDay()).fill("<td></td>");
+    dias.forEach(({ clave, n }, d) => {
+        // Antes de empezar a contar y después de hoy no hay dato: solo sale el día
+        const sinDato = clave < primerDia || (clave > hoy && !n);
+        celdas.push(
+            sinDato
+                ? `<td class="sin-dato"><span>${d + 1}</span></td>`
+                : `<td class="dia${clave === hoy ? " hoy" : ""}" aria-label="${fechaLarga(clave)}: ${plural(n)}"><span>${d + 1}</span><b>${formato(n)}</b><i style="width:${(n / mayor) * 100}%"></i></td>`
+        );
+    });
+    while (celdas.length % 7) celdas.push("<td></td>");
+
+    let semanas = "";
+    for (let s = 0; s < celdas.length; s += 7) semanas += `<tr>${celdas.slice(s, s + 7).join("")}</tr>`;
+    $("semanas").innerHTML = semanas;
 }
 
 //
@@ -201,7 +284,8 @@ $("copiar").addEventListener("click", async () => {
 onAuthStateChanged(auth, (usuario) => {
     dejarDeLeer?.();
     dejarDeLeer = null;
-    $("resumen").innerHTML = $("barras").innerHTML = $("lista").innerHTML = "";
+    mesVisto = null;
+    ["resumen", "barras", "mejores", "mes", "totalMes", "semanas"].forEach((id) => ($(id).innerHTML = ""));
     $("cuenta").hidden = !usuario;
     $("codigo").textContent = usuario?.uid || "";
 

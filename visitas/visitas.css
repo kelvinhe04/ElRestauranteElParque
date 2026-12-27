@@ -34,7 +34,18 @@ main .glass {
     place-items: center;
 }
 
-.entrada .glass {
+/* Arriba a la derecha, como en el menú */
+.entrada .season-toggle {
+    position: absolute;
+    top: 26px;
+    right: clamp(16px, 4vw, 44px);
+}
+
+.fiesta .entrada .season-toggle {
+    top: 104px;
+}
+
+.entrada div.glass {
     width: min(420px, 100%);
     padding: 34px 28px;
     border-radius: 36px;
@@ -207,39 +218,184 @@ main .glass {
     color: var(--texto-suave);
 }
 
-.lista {
+/* Los 5 mejores días al lado del calendario */
+.detalle {
     margin-top: 16px;
-    padding: 22px 24px 12px;
-}
-
-.lista ol {
-    padding: 0;
-    margin-top: 6px;
-    list-style: none;
-}
-
-.lista li {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 340px 1fr;
     gap: 16px;
-    padding: 11px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.lista li:last-child {
+.mejores,
+.calendario {
+    padding: 22px 24px;
+}
+
+.mejores {
+    display: flex;
+    flex-direction: column;
+}
+
+.mejores ol {
+    flex: 1;
+    padding: 0;
+    margin-top: 10px;
+    display: grid;
+    list-style: none;
+    counter-reset: puesto;
+}
+
+.mejores li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    counter-increment: puesto;
+}
+
+.mejores li:first-child {
     border: 0;
 }
 
-.lista b {
+.mejores li::before {
+    content: counter(puesto);
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-weight: 650;
+    line-height: 34px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.mejores li:first-child::before {
+    color: var(--sobre-acento);
+    background: var(--acento);
+}
+
+.mejores span {
+    flex: 1;
+    line-height: 1.35;
+}
+
+.mejores small {
+    display: block;
+    font-size: 14px;
+    color: var(--texto-suave);
+}
+
+.mejores b {
+    font-size: 24px;
+    font-weight: 650;
     font-variant-numeric: tabular-nums;
 }
 
-.mas {
-    width: 100%;
-    height: 48px;
-    margin-bottom: 6px;
-    border-radius: 24px;
+.mejores li:first-child b {
+    font-size: 38px;
+    line-height: 1.1;
     color: var(--acento);
+}
+
+.calendario header {
+    margin: 0;
+    flex-wrap: wrap;
+}
+
+.meses {
+    display: flex;
+    align-items: center;
+}
+
+.meses button {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    color: var(--acento);
+}
+
+.meses button:disabled {
+    opacity: 0.3;
+}
+
+.meses select {
+    height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 22px;
+    font: 600 16px var(--textos);
+    color: inherit;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.meses option {
+    color: var(--texto);
+    background: var(--abajo);
+}
+
+.calendario p {
+    margin: 4px 0 10px;
+    font-size: 14px;
+    color: var(--texto-suave);
+}
+
+.calendario table {
+    width: calc(100% + 10px);
+    margin: 0 -5px -5px;
+    border-spacing: 5px;
+    table-layout: fixed;
+}
+
+.calendario th {
+    padding: 0 0 2px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--texto-suave);
+}
+
+.calendario td {
+    position: relative;
+    height: 62px;
+    padding: 6px 9px 10px;
+    border-radius: 12px;
+    vertical-align: top;
+    line-height: 1.25;
+}
+
+.calendario td span {
+    display: block;
+    font-size: 13px;
+    color: var(--texto-suave);
+}
+
+.calendario td b {
+    font-size: 19px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+/* La rayita compara cada día con el mejor del mes */
+.calendario td i {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 4px;
+    background: var(--acento);
+}
+
+.calendario .dia {
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.calendario .hoy {
+    box-shadow: inset 0 0 0 2px var(--acento);
+}
+
+.calendario .sin-dato {
+    opacity: 0.55;
 }
 
 footer {
@@ -263,7 +419,18 @@ footer button {
     color: var(--acento);
 }
 
+@media (max-width: 900px) {
+    .detalle {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (max-width: 640px) {
+    /* Deja lugar para los botones en los teléfonos angostos */
+    .datos h1 {
+        font-size: min(38px, 9.6vw);
+    }
+
     .totales {
         grid-template-columns: 1fr 1fr;
         row-gap: 18px;
@@ -278,7 +445,26 @@ footer button {
     }
 
     .grafica,
-    .lista {
+    .mejores,
+    .calendario {
         padding-inline: 18px;
+    }
+
+    .meses {
+        width: 100%;
+    }
+
+    .meses select {
+        flex: 1;
+        padding: 0 8px 0 12px;
+    }
+
+    .calendario td {
+        height: 54px;
+        padding-inline: 6px;
+    }
+
+    .calendario td b {
+        font-size: 17px;
     }
 }

@@ -23,6 +23,11 @@
 
         <!-- 1. Entrada -->
         <main class="entrada" id="entrada" hidden>
+            <button class="glass season-toggle" role="switch" hidden>
+                <span class="season-icon"></span>
+                <span class="season-name"></span>
+                <i class="interruptor"></i>
+            </button>
             <div class="glass">
                 <h1>Visitas</h1>
                 <p id="mensaje">Solo la cuenta del dueño puede ver estos datos.</p>
@@ -35,7 +40,14 @@
         <main class="datos" id="datos" hidden>
             <header>
                 <h1>Visitas</h1>
-                <button class="glass salir" id="salir">Salir</button>
+                <div class="controles">
+                    <button class="glass season-toggle" role="switch" hidden>
+                        <span class="season-icon"></span>
+                        <span class="season-name"></span>
+                        <i class="interruptor"></i>
+                    </button>
+                    <button class="glass salir" id="salir">Salir</button>
+                </div>
             </header>
 
             <section class="glass totales" id="resumen" aria-label="Resumen"></section>
@@ -50,11 +62,42 @@
                 <div class="fechas" id="fechas"></div>
             </section>
 
-            <section class="glass lista">
-                <h2>Todos los días</h2>
-                <ol id="lista"></ol>
-                <button class="mas" id="mas">Ver todos los días</button>
-            </section>
+            <div class="detalle">
+                <section class="glass mejores">
+                    <h2>Los 5 días con más visitas</h2>
+                    <ol id="mejores"></ol>
+                </section>
+
+                <section class="glass calendario">
+                    <header>
+                        <h2>Todos los días</h2>
+                        <div class="meses">
+                            <button id="mesAntes" aria-label="Mes anterior">
+                                <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+                            </button>
+                            <select id="mes" aria-label="Mes"></select>
+                            <button id="mesDespues" aria-label="Mes siguiente">
+                                <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+                            </button>
+                        </div>
+                    </header>
+                    <p id="totalMes" role="status"></p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Dom</th>
+                                <th>Lun</th>
+                                <th>Mar</th>
+                                <th>Mié</th>
+                                <th>Jue</th>
+                                <th>Vie</th>
+                                <th>Sáb</th>
+                            </tr>
+                        </thead>
+                        <tbody id="semanas"></tbody>
+                    </table>
+                </section>
+            </div>
         </main>
 
         <footer id="cuenta" hidden>

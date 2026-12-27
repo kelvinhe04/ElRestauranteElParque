@@ -156,7 +156,8 @@ img {
     }
 
     a,
-    button {
+    button,
+    select {
         cursor: var(--cursor-toca) 3 3, pointer;
     }
 
