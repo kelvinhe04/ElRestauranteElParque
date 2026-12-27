@@ -1,26 +1,16 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-    min-width: 0;
-}
-
-[hidden] {
-    display: none !important;
-}
-
+/* Página privada de visitas. Los colores, el vidrio, el cursor, la barra de scroll
+   y las temporadas vienen de /style.css */
 body {
-    min-height: 100vh;
     padding: 26px clamp(16px, 4vw, 44px) 40px;
-    font: 16px/1.5 Figtree, system-ui, sans-serif;
-    color: #f8f5ee;
-    color-scheme: dark;
-    background: radial-gradient(120% 90% at 90% 0, #4b3a12, transparent 60%),
-        radial-gradient(110% 90% at 0 100%, #17433a, transparent 60%), #121a1a;
-    background-attachment: fixed;
+}
+
+/* Espacio para la guirnalda */
+body.fiesta {
+    padding-top: 104px;
 }
 
 h1 {
-    font: 400 clamp(38px, 6vw, 58px) / 1 "Young Serif", Georgia, serif;
+    font: 400 clamp(38px, 6vw, 58px) / 1 var(--titulos);
 }
 
 h2 {
@@ -29,24 +19,12 @@ h2 {
 }
 
 button {
-    border: 0;
-    font: 600 15px Figtree, system-ui, sans-serif;
-    color: inherit;
-    background: none;
-    cursor: pointer;
+    font: 600 15px var(--textos);
+    text-align: center;
 }
 
-:focus-visible {
-    outline: 3px solid #e6bf55;
-    outline-offset: 3px;
-}
-
-.vidrio {
+main .glass {
     border-radius: 28px;
-    background: linear-gradient(165deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.05)),
-        rgba(14, 20, 22, 0.4);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
 /* Entrada */
@@ -56,7 +34,7 @@ button {
     place-items: center;
 }
 
-.entrada .vidrio {
+.entrada .glass {
     width: min(420px, 100%);
     padding: 34px 28px;
     border-radius: 36px;
@@ -65,7 +43,7 @@ button {
 
 .entrada p {
     margin: 12px 0 24px;
-    color: #d3d3cb;
+    color: var(--texto-suave);
     text-wrap: balance;
 }
 
@@ -74,18 +52,17 @@ button {
     height: 54px;
     border-radius: 27px;
     font-size: 17px;
-    color: #22190a;
-    background: #e6bf55;
+    color: var(--sobre-acento);
+    background: var(--acento);
 }
 
 .boton:disabled {
     opacity: 0.6;
-    cursor: default;
 }
 
 .entrada .error {
     margin: 16px 0 0;
-    color: #ffc9b8;
+    color: #ffd9cc;
 }
 
 .error:empty {
@@ -106,34 +83,34 @@ button {
     gap: 12px;
 }
 
-.salir {
+.datos .salir {
     height: 46px;
     padding: 0 18px;
     border-radius: 23px;
 }
 
-.resumen {
+.totales {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     padding: 22px 8px;
 }
 
-.resumen div {
+.totales div {
     padding: 0 20px;
     border-left: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.resumen div:first-child {
+.totales div:first-child {
     border: 0;
 }
 
-.resumen span {
+.totales span {
     display: block;
     font-size: 15px;
-    color: #d3d3cb;
+    color: var(--texto-suave);
 }
 
-.resumen b {
+.totales b {
     font-size: clamp(30px, 4.4vw, 46px);
     font-weight: 650;
     line-height: 1.1;
@@ -163,8 +140,8 @@ button {
     top: -9px;
     right: 100%;
     margin-right: 8px;
-    font: 13px/18px Figtree, system-ui, sans-serif;
-    color: #c9c9c0;
+    font: 13px/18px var(--textos);
+    color: var(--texto-suave);
 }
 
 .barras {
@@ -190,12 +167,12 @@ button {
     display: block;
     width: min(100%, 24px);
     border-radius: 4px 4px 0 0;
-    background: #e6bf55;
+    background: var(--acento);
 }
 
 .barra:hover i,
 .barra:focus-visible i {
-    background: #ffe08a;
+    background: color-mix(in srgb, var(--acento), #fff 40%);
 }
 
 .barra:focus-visible {
@@ -210,16 +187,16 @@ button {
     font-size: 14px;
     line-height: 1.3;
     white-space: nowrap;
-    color: #d3d3cb;
-    background: #0d1413;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 12px 30px -10px #000;
+    color: var(--texto-suave);
+    background: var(--abajo);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.24), 0 12px 30px -10px #000;
     pointer-events: none;
 }
 
 .globo b {
     display: block;
     font-size: 16px;
-    color: #f8f5ee;
+    color: var(--texto);
 }
 
 .fechas {
@@ -227,7 +204,7 @@ button {
     display: flex;
     justify-content: space-between;
     font-size: 14px;
-    color: #c9c9c0;
+    color: var(--texto-suave);
 }
 
 .lista {
@@ -262,20 +239,20 @@ button {
     height: 48px;
     margin-bottom: 6px;
     border-radius: 24px;
-    color: #e6bf55;
+    color: var(--acento);
 }
 
 footer {
     max-width: 1080px;
     margin: 26px auto 0;
-    text-align: center;
+    padding: 0;
     font-size: 14px;
-    color: #c9c9c0;
+    color: var(--texto-suave);
 }
 
 footer code {
     font-family: ui-monospace, Consolas, monospace;
-    color: #f8f5ee;
+    color: var(--texto);
     overflow-wrap: anywhere;
 }
 
@@ -283,16 +260,16 @@ footer button {
     min-height: 44px;
     padding: 0 10px;
     font-size: 14px;
-    color: #e6bf55;
+    color: var(--acento);
 }
 
 @media (max-width: 640px) {
-    .resumen {
+    .totales {
         grid-template-columns: 1fr 1fr;
         row-gap: 18px;
     }
 
-    .resumen div:nth-child(3) {
+    .totales div:nth-child(3) {
         border: 0;
     }
 

@@ -7,6 +7,8 @@ import {
     signOut,
 } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
 import { conectar, fechaDeHoy } from "/js/firebase.js";
+import { temporadaDeHoy, dibujarGuirnalda } from "/js/temporadas.js";
+import { ponerParticulas } from "/js/particulas.js";
 
 const { db, auth } = conectar("visitas");
 const $ = (id) => document.getElementById(id);
@@ -16,6 +18,24 @@ const plural = (n) => `${formato(n)} ${n === 1 ? "visita" : "visitas"}`;
 let verTodos = false;
 let dejarDeLeer = null;
 let diasDibujados = [];
+
+//
+//
+// Temporada: la misma del menú, y apagada si ahí se apagó
+//
+//
+let temporada = temporadaDeHoy();
+try {
+    if (localStorage.getItem("temporada") === "no") temporada = null;
+} catch {
+    // Navegación privada: se queda encendida
+}
+
+if (temporada) {
+    document.body.classList.add("fiesta", temporada);
+    $("guirnalda").innerHTML = dibujarGuirnalda(temporada);
+}
+ponerParticulas(temporada || "casa");
 
 //
 //
@@ -84,11 +104,13 @@ function dibujarGrafica(dias) {
     }
     $("lineas").innerHTML = lineas;
 
-    // Solo llevan número el día más alto y hoy; los demás salen al tocar la barra
+    // Solo llevan número el día más alto y hoy; los demás salen al tocar la barra.
+    // Si ayer fue más alto, el de hoy no se pone: quedaría encima de esa barra
     const masAlto = dias.findLastIndex((dia) => dia.n === mayor);
+    const hoyCabe = dias.at(-1).n >= dias.at(-2).n;
     $("barras").innerHTML = dias
         .map(({ clave, n }, i) => {
-            const numero = n && (i === masAlto || i === dias.length - 1) ? formato(n) : "";
+            const numero = n && (i === masAlto || (hoyCabe && i === dias.length - 1)) ? formato(n) : "";
             return `<div class="barra" tabindex="0" role="img" data-i="${i}" aria-label="${fechaLarga(clave)}: ${plural(n)}">${numero}<i style="height:${alto(n)}%"></i></div>`;
         })
         .join("");
