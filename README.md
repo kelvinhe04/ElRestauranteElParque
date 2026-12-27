@@ -8,7 +8,7 @@ Website and menu for **El Restaurante El Parque**, a restaurant in Panama that s
 
 ## What it does
 
-- **Full menu:** 99 dishes in 7 categories, each with its photo, description, price and variants.
+- **Full menu:** 99 dishes in 7 categories, each with its photo, description and price, plus its variants when it has them.
 - **English and Spanish,** with one button to switch.
 - **Dark and light mode.**
 - **Seasonal themes** that turn on by themselves for Halloween, Panama's independence month and Christmas. Visitors can turn them off.
@@ -31,13 +31,13 @@ Website and menu for **El Restaurante El Parque**, a restaurant in Panama that s
 
 | Home | Dish card | Light mode, in Spanish |
 | --- | --- | --- |
-| ![Home page on a phone](./img/github-preview/phone-home.webp) | ![Spring rolls card on a phone](./img/github-preview/phone-menu.webp) | ![Fried wonton card in light mode and in Spanish](./img/github-preview/phone-light.webp) |
+| <img src="./img/github-preview/phone-home.webp" alt="Home page on a phone" width="240" /> | <img src="./img/github-preview/phone-menu.webp" alt="Spring rolls card on a phone" width="240" /> | <img src="./img/github-preview/phone-light.webp" alt="Fried wonton card in light mode and in Spanish" width="240" /> |
 
 ### Seasonal themes
 
 | Halloween | Independence month | Christmas |
 | --- | --- | --- |
-| ![Purple theme with a full moon, bats and a witch](./img/github-preview/halloween.webp) | ![Blue theme with Panama flags and the city skyline](./img/github-preview/independence.webp) | ![Christmas theme with snow, string lights and a sleigh](./img/github-preview/christmas.webp) |
+| <img src="./img/github-preview/halloween.webp" alt="Purple theme with a full moon, bats and a witch" width="240" /> | <img src="./img/github-preview/independence.webp" alt="Blue theme with Panama flags and the city skyline" width="240" /> | <img src="./img/github-preview/christmas.webp" alt="Christmas theme with snow, string lights and a sleigh" width="240" /> |
 | October 15 to 31 | All of November | December 1 to January 6 |
 
 To see one out of season, add `?temporada=halloween`, `?temporada=patrias` or `?temporada=navidad` to the address.
