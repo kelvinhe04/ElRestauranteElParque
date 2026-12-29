@@ -588,6 +588,16 @@ body.halloween.light-mode {
     }
 }
 
+/* Dentro del menú la guirnalda ya no se ve: que no siga parpadeando */
+.en-menu .guirnalda {
+    visibility: hidden;
+}
+
+.en-menu .foco,
+.en-menu .hero-plato::before {
+    animation-play-state: paused !important;
+}
+
 .season-toggle {
     height: 46px;
     border-radius: 23px;
@@ -771,6 +781,57 @@ main {
     transition: transform 0.2s;
 }
 
+/* Teléfono e Instagram: en la portada y en el footer */
+.acciones,
+.contacto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.contacto a {
+    height: 54px;
+    padding: 0 20px 0 17px;
+    border-radius: 27px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    color: var(--texto);
+    transition: transform 0.2s;
+}
+
+.contacto .icono {
+    color: var(--acento);
+}
+
+/* Donde no caben en una fila: el menú arriba y los otros dos debajo, del mismo ancho */
+@media (max-width: 599px), (min-width: 900px) and (max-width: 1199px) {
+    .acciones {
+        display: grid;
+        max-width: 460px;
+    }
+
+    .acciones .contacto {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .acciones .contacto a {
+        padding: 0 12px;
+        justify-content: center;
+    }
+}
+
+footer .contacto {
+    margin-bottom: 26px;
+    justify-content: center;
+}
+
 .hero-plato {
     position: relative;
     order: -1;
@@ -855,8 +916,8 @@ main {
 .tapa-precio {
     position: absolute;
     z-index: 1;
-    top: -6.5%;
-    right: 5.5%;
+    top: 3%;
+    right: 0;
     width: clamp(78px, 21%, 118px);
     aspect-ratio: 1;
     border-radius: 50%;
@@ -896,6 +957,7 @@ main {
 }
 
 .view-menu-btn:active,
+.contacto a:active,
 .menu-item:active,
 .tapa:active {
     transform: scale(0.97);

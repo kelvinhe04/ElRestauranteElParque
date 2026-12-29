@@ -54,6 +54,7 @@ const textos = {
     desde: { en: "From", es: "Desde" },
     cerrar: { en: "Close", es: "Cerrar" },
     subir: { en: "Back to top", es: "Volver arriba" },
+    llamar: { en: "Call 240-8202", es: "Llamar al 240-8202" },
     credito: { en: "Design and development:", es: "Diseño y desarrollo:" },
     idioma: { en: "Change language", es: "Cambiar idioma" },
     tema: { en: "Switch light and dark", es: "Cambiar entre claro y oscuro" },
@@ -144,7 +145,7 @@ function createMenuItem(item, categoria, indice) {
     if (esMovil.matches) {
         return `
         <article class="menu-item">
-            <img src="${item.image}" alt="${nombre}" loading="lazy">
+            <img src="${item.image}" alt="${nombre}" loading="lazy" decoding="async">
             <h3 class="nombre">${nombre}</h3>
             ${descripcionCompleta(item)}
             ${item.variants ? detalleDePrecio(item, "h4") : ""}
@@ -155,7 +156,7 @@ function createMenuItem(item, categoria, indice) {
     // Computadora: card resumida que abre la ficha del plato
     return `
         <button class="menu-item" data-plato="${categoria},${indice}">
-            <img src="${item.image}" alt="" loading="lazy">
+            <img src="${item.image}" alt="" loading="lazy" decoding="async">
             <span class="nombre">${nombre}</span>
             <span class="resumen">${partesDeDescripcion(item).texto}</span>
             <span class="sello">${sello}</span>
@@ -428,6 +429,7 @@ function actualizarTextos() {
     langToggle.setAttribute("aria-label", textos.idioma[currentLang]);
     themeToggle.setAttribute("aria-label", textos.tema[currentLang]);
     scrollToTopBtn.setAttribute("aria-label", textos.subir[currentLang]);
+    document.querySelectorAll("[data-llamar]").forEach((enlace) => enlace.setAttribute("aria-label", textos.llamar[currentLang]));
     document.querySelector(".credito span").textContent = textos.credito[currentLang];
 }
 

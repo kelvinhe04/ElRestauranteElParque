@@ -16,6 +16,7 @@ let proximoFuego = 0;
 let cuadro = 0;
 let antes = 0;
 let colorMurcielago = "#fff";
+let ultimoScroll = -1000;
 
 const TIPOS = {
     casa: {
@@ -181,6 +182,12 @@ function moverChispas(dt) {
 
 function pintar(ahora) {
     cuadro = requestAnimationFrame(pintar);
+
+    // Cada dibujo obliga a recalcular el vidrio que va encima. Con 60 por segundo se ve
+    // igual en cualquier pantalla, y durante el scroll bastan 30 para dejarle el paso
+    const espera = ahora - ultimoScroll < 150 ? 1000 / 30 : 1000 / 60;
+    if (ahora - antes < espera - 2) return;
+
     const dt = Math.min(0.05, (ahora - antes) / 1000);
     antes = ahora;
     const t = ahora / 1000;
@@ -243,5 +250,6 @@ export function ponerParticulas(temporada) {
 }
 
 addEventListener("resize", medir);
+addEventListener("scroll", () => (ultimoScroll = performance.now()), { passive: true });
 document.addEventListener("visibilitychange", arrancar);
 menosMovimiento.addEventListener("change", arrancar);
